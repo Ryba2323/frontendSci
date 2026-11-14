@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pl" data-tryb="jasny">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ReLeaf: roślinka, która rośnie, gdy dbasz o siebie</title>
+<meta name="description" content="ReLeaf to aplikacja o samopoczuciu dla nastolatków. Raz dziennie zaznaczasz, jak się czujesz, a Twoja roślinka dostaje nowy liść. Zapisz się na zamknięte testy.">
+<meta name="theme-color" content="#BDE8F5">
+<meta property="og:title" content="ReLeaf: roślinka, która rośnie, gdy dbasz o siebie">
+<meta property="og:description" content="Aplikacja o samopoczuciu dla nastolatków. Szukamy osób do zamkniętych testów.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<link rel="icon" href="img/favicon-64.png">
+<link rel="apple-touch-icon" href="img/ikona-180.png">
+<link rel="stylesheet" href="css/strona.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<button type="button" class="sos" data-sos aria-haspopup="dialog">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.400-7-10a4 4 0 0 1 7-2.600A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg>
+  SOS
+</button>
+
+<main id="tresc">
+
+  <!-- 1. RANO. Początek: obietnica, jeden przycisk i aplikacja stojąca na gruncie planety -->
+  <section class="hero" aria-labelledby="h-hero">
+    <header class="gora">
+      <a class="znak" href="#tresc" aria-label="ReLeaf"><span class="znak-slowo" aria-hidden="true"><span>Re</span><span class="zs-leaf">Leaf<svg viewBox="0 0 60 8" preserveAspectRatio="none"><path d="M2 5.5C18 2.2 38 1.6 58 3.4"/></svg></span></span></a>
+      <nav class="gora-nav" aria-label="Sekcje strony">
+        <a href="#jak">Jak działa</a>
+        <a href="#srodek">Co jest w środku</a>
+        <a href="#zasady">Bezpieczeństwo</a>
+        <a href="#zespol">Zespół</a>
+      </nav>
+      <a class="gora-link" href="#zapisy">Zapisz się</a>
+    </header>
+
+    <div class="hero-uklad">
+      <div class="hero-tekst">
+        <p class="pora">Aplikacja o samopoczuciu dla nastolatków</p>
+        <h1 id="h-hero">Roślinka, która rośnie, gdy dbasz o&nbsp;siebie.</h1>
+        <p class="lid">Raz dziennie zaznaczasz, jak się czujesz. Roślinka dostaje nowy liść, a Ty z czasem widzisz, co Ci pomaga.</p>
+        <div class="hero-akcje">
+          <a class="btn btn-glowny btn-duzy" href="#zapisy">Zapisz się na testy</a>
+          <a class="link-dol" href="#jak">Zobacz, jak działa</a>
+        </div>
+        <ul class="fakty">
+          <li>Zamknięte testy</li>
+          <li>Dla osób 13–19 lat</li>
+          <li>iPhone i Android</li>
+        </ul>
+      </div>
+      <div class="hero-telefony" aria-hidden="true">
+        <div class="tel t-glowny"><img src="img/ekran-dom.webp" alt="" width="375" height="760" fetchpriority="high"></div>
+        <div class="tel t-drugi"><img src="img/ekran-nastroj.webp" alt="" width="375" height="760"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Jak to działa: trzy kroki i działający pokaz -->
+  <section class="sekcja" id="jak" aria-labelledby="h-jak">
+    <div class="dwie">
+      <div class="wejdz">
+        <p class="pora">Jak to działa</p>
+        <h2 id="h-jak">Trzy stuknięcia dziennie.</h2>
+        <ol class="kroki">
+          <li><b>Otwierasz aplikację.</b> Roślinka już czeka.</li>
+          <li><b>Zaznaczasz, jak się czujesz.</b> Od 1 do 10, jednym ruchem.</li>
+          <li><b>Podlewasz.</b> Wyrasta liść za dzisiejszy dzień.</li>
+        </ol>
+        <p class="kroki-dop">Resztę możesz dodać, jeśli chcesz: sen, co dziś było, notatkę. Nic nie jest obowiązkowe.</p>
+      </div>
+      <div class="wejdz">
+        <p class="sprobuj">Spróbuj tutaj</p>
+        <div class="karta lisc-rog pokaz">
+        <div class="pokaz-roslina" aria-hidden="true"><svg class="roslina" id="roslina" viewBox="0 0 200 300">
+    <ellipse class="kopczyk" cx="100" cy="296" rx="26" ry="5"/>
+    <path class="lodyga" id="lodyga" pathLength="1" d="M100 296 C 95 262, 107 236, 103 206 C 99 176, 106 162, 100 138 C 95 116, 103 96, 101 74 C 100 62, 103 54, 102 44"/>
+    <!-- dzisiejszy pąk (najniżej, żeby był na roślince już przy pokazie): otwiera się po „Podlej roślinkę” -->
+    <g transform="translate(99 250) rotate(-8)"><g class="lisc dzis" id="dzis" data-prog=".18" style="--s:1.2">
+      <path class="galazka" d="M0 0 Q 12 -1 22 -7"/>
+      <circle class="kolko" cx="33" cy="-11" r="12"/>
+      <ellipse class="pak" cx="29" cy="-10" rx="6" ry="3.500" transform="rotate(-18 29 -10)"/>
+      <path class="blaszka" transform="translate(22 -7) rotate(-14)" d="M0 0 C 8 -16 30 -18 44 -4 C 32 10 10 10 0 0Z"/>
+    </g></g>
+    <g transform="translate(104 215) scale(-1 1) rotate(-10)"><g class="lisc l2" data-prog=".32" style="--s:1.05"><path class="galazka" d="M0 0 Q 14 -1 26 -9"/><path class="blaszka" transform="translate(24 -8) rotate(-14)" d="M0 0 C 8 -16 30 -18 44 -4 C 32 10 10 10 0 0Z"/></g></g>
+    <g transform="translate(103 180) rotate(-16)"><g class="lisc l3" data-prog=".46" style="--s:.8"><path class="galazka" d="M0 0 Q 14 -1 26 -9"/><path class="blaszka" transform="translate(24 -8) rotate(-14)" d="M0 0 C 8 -16 30 -18 44 -4 C 32 10 10 10 0 0Z"/></g></g>
+    <g transform="translate(100 150) scale(-1 1) rotate(-14)"><g class="lisc" data-prog=".58" style="--s:1.1"><path class="galazka" d="M0 0 Q 14 -1 26 -9"/><path class="blaszka" transform="translate(24 -8) rotate(-14)" d="M0 0 C 8 -16 30 -18 44 -4 C 32 10 10 10 0 0Z"/></g></g>
+    <g transform="translate(99 118) rotate(-20)"><g class="lisc l2" data-prog=".71" style="--s:.9"><path class="galazka" d="M0 0 Q 14 -1 26 -9"/><path class="blaszka" transform="translate(24 -8) rotate(-14)" d="M0 0 C 8 -16 30 -18 44 -4 C 32 10 10 10 0 0Z"/></g></g>
+    <g transform="translate(101 92) scale(-1 1) rotate(-22)"><g class="lisc l3" data-prog=".81" style="--s:.7"><path class="galazka" d="M0 0 Q 14 -1 26 -9"/><path class="blaszka" transform="translate(24 -8) rotate(-14)" d="M0 0 C 8 -16 30 -18 44 -4 C 32 10 10 10 0 0Z"/></g></g>
+    <g transform="translate(102 66) rotate(-30)"><g class="lisc" data-prog=".91" style="--s:.6"><path class="galazka" d="M0 0 Q 14 -1 26 -9"/><path class="blaszka" transform="translate(24 -8) rotate(-14)" d="M0 0 C 8 -16 30 -18 44 -4 C 32 10 10 10 0 0Z"/></g></g>
+    <g transform="translate(102 44)"><g class="kwiat" id="kwiat">
+      <g class="platki"><ellipse cx="0" cy="-15" rx="8" ry="14"/><ellipse cx="0" cy="-15" rx="8" ry="14" transform="rotate(60)"/><ellipse cx="0" cy="-15" rx="8" ry="14" transform="rotate(120)"/><ellipse cx="0" cy="-15" rx="8" ry="14" transform="rotate(180)"/><ellipse cx="0" cy="-15" rx="8" ry="14" transform="rotate(240)"/><ellipse cx="0" cy="-15" rx="8" ry="14" transform="rotate(300)"/></g>
+      <circle class="srodek" r="7"/>
+    </g></g>
+  </svg></div>
+        <div class="pokaz-pola">
+          <label class="pokaz-pyt" for="nastroj">Jak się dziś czujesz?</label>
+          <div class="pokaz-wynik" aria-hidden="true"><b id="nastroj-liczba">7</b><span>/10</span><em id="nastroj-slowo">dobrze</em></div>
+          <input class="suwak" id="nastroj" type="range" min="1" max="10" step="1" value="7">
+          <div class="wsparcie" id="pokaz-wsparcie" hidden>
+            <p>Trudny dzień? Telefon zaufania działa całą dobę i jest bezpłatny.</p>
+            <a class="btn btn-cieply" href="tel:116111">Zadzwoń: 116 111</a>
+          </div>
+          <button type="button" class="btn btn-glowny btn-szeroki" id="podlej-btn">Podlej roślinkę</button>
+          <p class="pokaz-stan" id="pokaz-stan" role="status" aria-live="polite">To pokaz. Niczego nie zapisujemy.</p>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Co jest w środku: cztery części dnia -->
+  <div id="srodek">
+
+    <section class="sekcja cecha" aria-labelledby="h-roslinka">
+      <div class="cecha-tekst wejdz">
+        <p class="pora">Rano</p>
+        <h2 id="h-roslinka">Rośnie razem z&nbsp;Tobą. Nigdy nie więdnie.</h2>
+        <p class="wstep">Siedem liści to siedem ostatnich dni. Lepszy dzień daje większy liść, a trudny też daje liść.</p>
+        <ul class="punkty">
+          <li>Dzień bez wpisu to odpoczynek. Roślinka nic nie traci.</li>
+          <li>Nie ma serii do utrzymania ani kar za przerwę.</li>
+          <li>Kwiat otwiera się, gdy podlejesz trzy razy w tygodniu.</li>
+        </ul>
+      </div>
+      <div class="kadr k-niebo wejdz">
+        <div class="tel"><img src="img/ekran-dom.webp" alt="Ekran Dom: roślinka z siedmioma liśćmi i przycisk „Podlej roślinkę”" width="375" height="760" loading="lazy" decoding="async"></div>
+        <div class="tel t-niz"><img src="img/ekran-nastroj.webp" alt="Ekran podlewania: pytanie „Jak się dziś czujesz?” i suwak w kształcie łodygi" width="375" height="760" loading="lazy" decoding="async"></div>
+      </div>
+    </section>
+
+    <section class="sekcja cecha odwr" aria-labelledby="h-tracker">
+      <div class="cecha-tekst wejdz">
+        <p class="pora">W ciągu tygodnia</p>
+        <h2 id="h-tracker">Zobacz, w jakie dni bywa Ci lepiej.</h2>
+        <p class="wstep">Tracker zbiera Twoje wpisy w jeden obraz tygodnia. Po kilku tygodniach pokazuje, co się u Ciebie powtarza.</p>
+        <ul class="punkty">
+          <li>Na przykład: „W dni z ruchem bywa Ci lepiej”.</li>
+          <li>Wniosek pojawia się dopiero, gdy jest dość danych.</li>
+          <li>To opis Twoich dni. Nigdy diagnoza.</li>
+        </ul>
+      </div>
+      <div class="kadr k-pole wejdz">
+        <div class="tel"><img src="img/ekran-tracker.webp" alt="Ekran Tracker: tydzień w skrócie, średnia 7,0 i siedem słupków" width="375" height="760" loading="lazy" decoding="async"></div>
+        <div class="tel t-niz"><img src="img/ekran-wnioski.webp" alt="Ekran Tracker: wniosek „W dni z ruchem bywa Ci lepiej”" width="375" height="760" loading="lazy" decoding="async"></div>
+      </div>
+    </section>
+
+    <section class="sekcja cecha" aria-labelledby="h-skrytka">
+      <div class="cecha-tekst wejdz">
+        <p class="pora">Wieczorem</p>
+        <h2 id="h-skrytka">Myśli, które widzisz tylko Ty.</h2>
+        <p class="wstep">Skrytka to miejsce na to, co siedzi w głowie. Zapisujesz i chowasz albo puszczasz z wiatrem.</p>
+        <ul class="punkty">
+          <li>„Puść z wiatrem” niczego nie zapisuje. Myśl odlatuje jak liść.</li>
+          <li>Słoik dobrych chwil zbiera małe rzeczy, które się udały.</li>
+          <li>Asystent czyta myśl tylko wtedy, gdy o to poprosisz.</li>
+        </ul>
+      </div>
+      <div class="kadr k-grunt wejdz">
+        <div class="tel"><img src="img/ekran-skrytka.webp" alt="Ekran Skrytka: pole na myśl oraz przyciski „Schowaj” i „Puść z wiatrem”" width="375" height="760" loading="lazy" decoding="async"></div>
+      </div>
+    </section>
+
+    <section class="sekcja cecha odwr" aria-labelledby="h-wsparcie">
+      <div class="cecha-tekst wejdz">
+        <p class="pora">Gdy jest trudniej</p>
+        <h2 id="h-wsparcie">Pomoc jest od razu, nie trzy ekrany dalej.</h2>
+        <p class="wstep">Przycisk SOS jest na każdym ekranie. Gdy zaznaczysz trudny dzień, wsparcie pokazuje się samo.</p>
+        <ul class="punkty">
+          <li>116 111: telefon zaufania dla dzieci i młodzieży, bezpłatny, całą dobę.</li>
+          <li>Minuta oddechu z roślinką, z dźwiękiem deszczu albo lasu.</li>
+          <li>Asystent Wsparcia to program do rozmowy, nie terapeuta. I mówi to wprost.</li>
+        </ul>
+      </div>
+      <div class="kadr k-cieply wejdz">
+        <div class="tel"><img src="img/ekran-oddech.webp" alt="Ekran „Oddychaj z roślinką”: kwiat w kole i wybór dźwięku" width="375" height="760" loading="lazy" decoding="async"></div>
+        <div class="tel t-niz"><img src="img/ekran-asystent.webp" alt="Ekran Asystenta: powitanie i trzy gotowe tematy rozmowy" width="375" height="760" loading="lazy" decoding="async"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- 4. Kolory: sześć motywów i noc -->
+  <section class="sekcja pas-jasny" id="kolory" aria-labelledby="h-kolory">
+    <div class="srodkiem wejdz">
+      <p class="pora">Twoja roślinka</p>
+      <h2 id="h-kolory">Sześć kolorów. Wieczorem robi się noc.</h2>
+      <p class="wstep">Wybierasz kolor roślinki, a cała aplikacja idzie za nim. Niebo zmienia się z porą dnia.</p>
+      <ul class="probki" aria-label="Kolory roślinki">
+        <li style="--k:#347E8D">Morski</li>
+        <li style="--k:#49805C">Zielony</li>
+        <li style="--k:#4778AA">Niebieski</li>
+        <li style="--k:#7A6BB0">Lawenda</li>
+        <li style="--k:#AF5B75">Różowy</li>
+        <li style="--k:#A4654B">Morelowy</li>
+      </ul>
+    </div>
+    <ul class="rzad-tel wejdz">
+      <li><div class="tel"><img src="img/ekran-dom-lawenda.webp" alt="Ekran Dom w kolorze lawendowym" width="375" height="760" loading="lazy" decoding="async"></div></li>
+      <li><div class="tel"><img src="img/ekran-dom-morelowy.webp" alt="Ekran Dom w kolorze morelowym" width="375" height="760" loading="lazy" decoding="async"></div></li>
+      <li><div class="tel"><img src="img/ekran-dom-zielony.webp" alt="Ekran Dom w kolorze zielonym" width="375" height="760" loading="lazy" decoding="async"></div></li>
+      <li><div class="tel"><img src="img/ekran-dom-noc.webp" alt="Ekran Dom nocą: ciemne niebo z księżycami" width="375" height="760" loading="lazy" decoding="async"></div></li>
+    </ul>
+  </section>
+
+  <!-- 5. Jeszcze dwa miejsca: Testy i Blog -->
+  <section class="sekcja" aria-labelledby="h-jeszcze">
+    <h2 class="h-maly wejdz" id="h-jeszcze">I jeszcze dwa miejsca.</h2>
+    <div class="pary">
+      <article class="para wejdz">
+        <div class="kadr k-pole"><div class="tel"><img src="img/ekran-testy.webp" alt="Ekran Testy: test samopoczucia i test osobowości" width="375" height="760" loading="lazy" decoding="async"></div></div>
+        <h3>Testy</h3>
+        <p>Dwa krótkie, sprawdzone testy: samopoczucie i osobowość. Wynik to podpowiedź, nigdy diagnoza.</p>
+      </article>
+      <article class="para wejdz">
+        <div class="kadr k-grunt"><div class="tel"><img src="img/ekran-blog.webp" alt="Ekran Blog: lista anonimowych wpisów" width="375" height="760" loading="lazy" decoding="async"></div></div>
+        <h3>Blog</h3>
+        <p>Anonimowe wpisy innych osób, pod pseudonimami roślin. Każdy wpis jest sprawdzany przed publikacją.</p>
+      </article>
+    </div>
+    <p class="drobne">Wszystkie zrzuty pochodzą z prototypu. Dane na ekranach są wymyślone.</p>
+  </section>
+
+  <!-- 6. WIECZÓR. Zasady i słowo do rodziców -->
+  <section class="sekcja wieczor" id="zasady" aria-labelledby="h-zasady">
+    <div class="wejdz">
+      <p class="pora">Bezpieczeństwo</p>
+      <h2 id="h-zasady">Czego pilnujemy.</h2>
+    </div>
+    <dl class="zasady">
+      <div class="wejdz"><dt>Roślinka nigdy nie więdnie.</dt><dd>Poczucie winy szkodzi. Dlatego opuszczony dzień niczego nie zabiera.</dd></div>
+      <div class="wejdz"><dt>Pomoc jest zawsze pod ręką.</dt><dd>SOS z numerami 116 111 i 112 jest na każdym ekranie, także tutaj.</dd></div>
+      <div class="wejdz"><dt>To nie jest terapia.</dt><dd>ReLeaf niczego nie diagnozuje i nie zastępuje psychologa ani lekarza.</dd></div>
+      <div class="wejdz"><dt>Twoje wpisy są Twoje.</dt><dd>Możesz je pobrać albo usunąć jednym przyciskiem. Bez reklam.</dd></div>
+    </dl>
+
+    <aside class="rodzice lisc-rog wejdz" aria-labelledby="h-rodzice">
+      <h3 id="h-rodzice">Dla rodziców i opiekunów</h3>
+      <p>ReLeaf to dzienniczek samopoczucia, a nie leczenie. Osoby w wieku 13–15 lat zapisujemy na testy tylko za Państwa zgodą: prośba przychodzi na Państwa adres, a adresu dziecka nie zbieramy.</p>
+      <p data-kontakt hidden>Pytania? Proszę napisać: <a data-kontakt-link href="#"></a>.</p>
+    </aside>
+  </section>
+
+  <!-- 7. NOC: zespół, pytania, zapisy. Ciemne kolory są tylko w tym bloku (.noc). -->
+  <div class="noc">
+    <div class="zmierzch" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M27 4a16 16 0 1 0 9 22A13 13 0 0 1 27 4z"/></svg></div>
+
+    <section class="sekcja" id="zespol" aria-labelledby="h-zespol">
+      <div class="dwie gora-rowno">
+        <div class="wejdz">
+          <p class="pora">Zespół</p>
+          <h2 id="h-zespol">Robimy to dla ludzi w naszym wieku.</h2>
+          <p class="wstep">ReLeaf zaczął się na szkolnych praktykach. Jest nas pięciu, sami chodzimy do szkoły i wiemy, jak wygląda gorszy tydzień.</p>
+        </div>
+        <div class="wejdz" id="zespol-lista"></div>
+      </div>
+    </section>
+
+    <section class="sekcja" id="pytania" aria-labelledby="h-pytania">
+      <div class="dwie gora-rowno">
+        <div class="wejdz">
+          <p class="pora">Pytania</p>
+          <h2 id="h-pytania">Zanim się zapiszesz.</h2>
+        </div>
+        <div class="faq wejdz">
+          <details><summary>Kiedy ruszają testy?</summary><p>Nie mamy jeszcze daty. Napiszemy na podany adres, gdy aplikacja będzie gotowa do testów.</p></details>
+          <details><summary>Co robi tester?</summary><p>Dostaje aplikację wcześniej niż inni, używa jej po swojemu i mówi nam, co działa, a co przeszkadza.</p></details>
+          <details><summary>Czy to coś kosztuje?</summary><p>Nie. Udział w testach jest bezpłatny.</p></details>
+          <details><summary>Mam mniej niż 16 lat. Mogę się zapisać?</summary><p>Tak, jeśli masz co najmniej 13 lat. Podajesz wtedy adres rodzica albo opiekuna, a my prosimy go o zgodę. Twojego adresu nie zbieramy.</p></details>
+          <details><summary>Jakie dane zbieracie przy zapisie?</summary><p>Przedział wieku, adres e-mail i rodzaj telefonu. Nic o zdrowiu ani samopoczuciu. Z listy wypisujesz się jednym kliknięciem.</p></details>
+          <details><summary>Czy ReLeaf zastąpi psychologa?</summary><p>Nie. To dzienniczek i kilka narzędzi na co dzień. Gdy jest naprawdę ciężko, zadzwoń pod 116 111 albo porozmawiaj z zaufanym dorosłym.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="sekcja" id="zapisy" aria-labelledby="h-zapisy">
+      <div class="dwie gora-rowno">
+        <div class="wejdz">
+          <p class="pora">Zamknięte testy</p>
+          <h2 id="h-zapisy">Zapisz się i&nbsp;zobacz ReLeaf przed innymi.</h2>
+          <p class="wstep">Szukamy osób w wieku 13–19 lat. Najpierw jedno pytanie, żeby nie zbierać zbędnych danych.</p>
+        </div>
+      <form class="karta lisc-rog zapis wejdz" id="zapis" novalidate>
+      <fieldset class="krok" id="krok-wiek">
+        <legend>Ile masz lat?</legend>
+        <div class="wybor" id="wiek-wybor">
+          <label><input type="radio" name="wiek" value="ponizej-13"><span>Mniej niż 13</span></label>
+          <label><input type="radio" name="wiek" value="13-15"><span>13–15</span></label>
+          <label><input type="radio" name="wiek" value="16-17"><span>16–17</span></label>
+          <label><input type="radio" name="wiek" value="18-19"><span>18–19</span></label>
+          <label><input type="radio" name="wiek" value="20-plus"><span>20 lub więcej</span></label>
+        </div>
+      </fieldset>
+
+      <div id="zapis-wynik" role="status" aria-live="polite">
+        <!-- poniżej 13 lat: nie zbieramy niczego -->
+        <div class="wsparcie" data-dla="ponizej-13" hidden>
+          <h3>ReLeaf jest dla osób od 13 lat</h3>
+          <p>Dlatego nie możemy Cię zapisać i nie zbieramy żadnych Twoich danych. Dzięki, że tu jesteś.</p>
+          <p>Jeśli chcesz z kimś pogadać, telefon zaufania dla dzieci i młodzieży działa całą dobę i jest bezpłatny.</p>
+          <a class="btn btn-cieply" href="tel:116111">Zadzwoń: 116 111</a>
+        </div>
+        <!-- 20 lat i więcej: nie zbieramy niczego -->
+        <div class="notka" data-dla="20-plus" hidden>
+          <h3>Testy są dla osób w wieku 13–19 lat</h3>
+          <p>Aplikacja powstaje dla nastolatków, więc do testów szukamy właśnie ich. Nie zbieramy żadnych Twoich danych.</p>
+          <p data-kontakt hidden>Jesteś rodzicem, nauczycielem albo psychologiem i chcesz pomóc? Napisz do nas: <a data-kontakt-link href="#"></a>.</p>
+        </div>
+      </div>
+
+      <div class="krok" id="krok-dane" hidden>
+        <p class="notka" id="opiekun-notka" hidden>Nie masz jeszcze 16 lat, więc na udział w testach musi się zgodzić Twój rodzic albo opiekun. Podaj <strong>jego</strong> adres e-mail. Wyślemy mu prośbę o zgodę. Twojego adresu nie zbieramy.</p>
+
+        <div class="pole">
+          <label for="email" id="email-etykieta">Twój e-mail</label>
+          <input type="email" id="email" name="email" autocomplete="email" inputmode="email" spellcheck="false" aria-describedby="email-blad">
+          <p class="blad" id="email-blad" hidden></p>
+        </div>
+
+        <fieldset class="pole">
+          <legend>Jaki masz telefon?</legend>
+          <div class="wybor w-rzedzie">
+            <label><input type="radio" name="telefon" value="iphone"><span>iPhone</span></label>
+            <label><input type="radio" name="telefon" value="android"><span>Android</span></label>
+          </div>
+          <p class="drobne">Potrzebujemy tego, żeby wysłać właściwą wersję aplikacji.</p>
+          <p class="blad" id="telefon-blad" hidden></p>
+        </fieldset>
+
+        <!-- pułapka na boty: człowiek tego pola nie widzi -->
+        <div class="pulapka" aria-hidden="true"><label>Zostaw to pole puste <input type="text" name="strona" tabindex="-1" autocomplete="off"></label></div>
+
+        <label class="zgoda">
+          <input type="checkbox" id="zgoda" name="zgoda" aria-describedby="zgoda-blad">
+          <span id="zgoda-tekst">Zgadzam się, żeby zespół ReLeaf napisał do mnie na ten adres w sprawie zamkniętych testów. Zgodę mogę cofnąć w każdej chwili.</span>
+        </label>
+        <p class="blad" id="zgoda-blad" hidden></p>
+
+        <button type="submit" class="btn btn-glowny btn-szeroki" id="zapis-btn">Zapisz mnie na testy</button>
+        <p class="blad" id="zapis-blad" role="alert" hidden></p>
+        <p class="drobne">Zbieramy tylko przedział wieku, adres e-mail i rodzaj telefonu. Żadnych danych o zdrowiu. <a href="prywatnosc.html">Co robimy z danymi</a></p>
+        <p class="drobne" id="nieletni-uwaga" hidden>Nie masz jeszcze 18 lat, więc przed samymi testami poprosimy o zgodę Twojego rodzica albo opiekuna.</p>
+      </div>
+
+      <div class="gotowe" id="zapis-gotowe" hidden tabindex="-1">
+        <img src="img/listek.webp" alt="" width="96" height="74">
+        <h3 id="gotowe-tytul">Zapisane</h3>
+        <p id="gotowe-tekst"></p>
+        <p class="drobne" id="gotowe-test" hidden>Wersja testowa: nic nie zostało wysłane ani zapisane.</p>
+      </div>
+
+      <div class="notka" id="zapis-wkrotce" hidden>
+        <h3>Zapisy otwieramy za chwilę</h3>
+        <p>Formularz jeszcze nie działa. Zajrzyj tu za kilka dni.</p>
+      </div>
+    </form>
+      </div>
+    </section>
+
+    <footer class="stopka">
+      <span class="znak" role="img" aria-label="ReLeaf"><span class="znak-slowo" aria-hidden="true"><span>Re</span><span class="zs-leaf">Leaf<svg viewBox="0 0 60 8" preserveAspectRatio="none"><path d="M2 5.5C18 2.2 38 1.6 58 3.4"/></svg></span></span></span>
+      <p>ReLeaf nie jest terapią ani pomocą medyczną. Telefon zaufania dla dzieci i młodzieży: <a href="tel:116111">116 111</a> (bezpłatny, całą dobę). W nagłym zagrożeniu życia dzwoń pod <a href="tel:112">112</a>.</p>
+      <p><a href="prywatnosc.html">Prywatność zapisów</a> <span aria-hidden="true">·</span> © 2026 ReLeaf</p>
+    </footer>
+  </div>
+</main>
+
+<dialog class="sos-okno" id="sos" aria-labelledby="sos-tytul">
+  <h2 id="sos-tytul">Potrzebujesz wsparcia teraz?</h2>
+  <p>Rozmowa naprawdę może pomóc. Oba numery są bezpłatne.</p>
+  <a class="sos-wiersz glowny" href="tel:116111"><b>116 111</b><span>Telefon zaufania dla dzieci i młodzieży, całą dobę</span></a>
+  <a class="sos-wiersz" href="tel:112"><b>112</b><span>Numer alarmowy, gdy zagrożone jest życie</span></a>
+  <button type="button" class="btn btn-cichy btn-szeroki" data-sos-zamknij>Zamknij</button>
+</dialog>
+
+<script src="js/strona.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+# releafapp.pl: jeden Cloudflare Worker podaje stronę (folder strona/) i obsługuje zapisy pod /api/*; baza D1 w UE.
+#
+# Wdrożenie (po kolei, z tego folderu):
+#   1. npx wrangler d1 create releaf-zapisy --jurisdiction=eu      → wpisz database_id niżej
+#   2. npx wrangler d1 execute releaf-zapisy --remote --file=schema.sql
+#   3. npx wrangler secret put SOL             (długi losowy tekst; nie zmieniać po uruchomieniu)
+#   4. npx wrangler secret put POCZTA_KLUCZ    (klucz API z Resend: API Keys, uprawnienie „Sending access”)
+#   5. npx wrangler deploy
+#   6. w strona/js/strona.js ustaw ZAPISY.endpoint na '/api/zapisy'
+# Jurysdykcji bazy nie da się zmienić po utworzeniu, więc krok 1 musi mieć --jurisdiction=eu.
+
+name = "releaf-zapisy"
+main = "src/index.js"
+account_id = "f250c323dbfd0b484530ea086025880e"   # konto Cloudflare, na którym jest domena releafapp.pl (Marcel ma dwa konta)
+compatibility_date = "2026-11-01"
+routes = [
+  { pattern = "releafapp.pl", custom_domain = true, zone_name = "releafapp.pl" },
+  { pattern = "www.releafapp.pl", custom_domain = true, zone_name = "releafapp.pl" }   # tylko przekierowuje na releafapp.pl
+]
+
+[assets]
+directory = "../strona"
+binding = "ASSETS"
+run_worker_first = true                  # Worker dokłada nagłówki bezpieczeństwa i obsługuje /api/*
+not_found_handling = "404-page"
+
+[vars]
+STRONA = "https://releafapp.pl"          # jedyny adres, z którego przyjmujemy zapisy, i początek linków w e-mailach
+NADAWCA = "kontakt@releafapp.pl"         # domena musi być potwierdzona u dostawcy poczty (SPF, DKIM)
+ADMINISTRATOR = "Marcel Rybicki"          # administrator danych (osoba prywatna); trafia do każdego e-maila. Bez tego zapisy są wyłączone.
+
+[[d1_databases]]
+binding = "DB"
+database_name = "releaf-zapisy"
+database_id = "1ba3b3bc-4065-4ae9-ae5f-12f562ec9258"
+
+[triggers]
+crons = ["17 3 * * *"]                   # raz na dobę: usuwanie niepotwierdzonych i starych zapisów
