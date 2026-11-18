@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl" data-tryb="jasny">
+<html lang="pl" data-tryb="jasny" data-motyw="morski">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -24,249 +24,305 @@
 
 <main id="tresc">
 
-  <!-- 1. RANO. Początek: obietnica, jeden przycisk i aplikacja stojąca na gruncie planety -->
-  <section class="hero" aria-labelledby="h-hero">
+  <!-- 1. Początek strony to ekran Dom z aplikacji: niebo, roślinka na horyzoncie, podlewanie na gruncie planety -->
+  <section class="swiat" aria-labelledby="h-hero">
+    <canvas class="swiat-canvas" id="scena" aria-hidden="true"></canvas>
     <header class="gora">
       <a class="znak" href="#tresc" aria-label="ReLeaf"><span class="znak-slowo" aria-hidden="true"><span>Re</span><span class="zs-leaf">Leaf<svg viewBox="0 0 60 8" preserveAspectRatio="none"><path d="M2 5.5C18 2.2 38 1.6 58 3.4"/></svg></span></span></a>
       <nav class="gora-nav" aria-label="Sekcje strony">
-        <a href="#jak">Jak działa</a>
         <a href="#srodek">Co jest w środku</a>
         <a href="#zasady">Bezpieczeństwo</a>
         <a href="#zespol">Zespół</a>
+        <a href="#pytania">Pytania</a>
       </nav>
       <a class="gora-link" href="#zapisy">Zapisz się</a>
     </header>
 
-    <div class="hero-uklad">
+    <div class="swiat-niebo">
       <div class="hero-tekst">
-        <p class="pora">Aplikacja o samopoczuciu dla nastolatków</p>
+        <p class="nad-tytulem">Aplikacja o samopoczuciu dla nastolatków</p>
         <h1 id="h-hero">Roślinka, która rośnie, gdy dbasz o&nbsp;siebie.</h1>
-        <p class="lid">Raz dziennie zaznaczasz, jak się czujesz. Roślinka dostaje nowy liść, a Ty z czasem widzisz, co Ci pomaga.</p>
+        <p class="lid">Raz dziennie zaznaczasz, jak się czujesz, i podlewasz. Ta tutaj jest żywa: podlej ją i zobacz, co zrobi.</p>
         <div class="hero-akcje">
-          <a class="btn btn-glowny btn-duzy" href="#zapisy">Zapisz się na testy</a>
-          <a class="link-dol" href="#jak">Zobacz, jak działa</a>
+          <a class="btn btn-jasny btn-duzy" href="#zapisy">Zapisz się na testy</a>
+          <a class="link-dol" href="#srodek">Zobacz, co jest w środku</a>
         </div>
-        <ul class="fakty">
-          <li>Zamknięte testy</li>
-          <li>Dla osób 13–19 lat</li>
-          <li>iPhone i Android</li>
-        </ul>
       </div>
-      <div class="hero-telefony" aria-hidden="true">
-        <div class="tel t-glowny"><img src="img/ekran-dom.webp" alt="" width="375" height="760" fetchpriority="high"></div>
-        <div class="tel t-drugi"><img src="img/ekran-nastroj.webp" alt="" width="375" height="760"></div>
-      </div>
+      <!-- pole na żywą roślinkę: rysuje ją js/roslina-scena.js na canvasie pod spodem -->
+      <div class="scena" aria-hidden="true"></div>
     </div>
-  </section>
 
-  <!-- 2. Jak to działa: trzy kroki i działający pokaz -->
-  <section class="sekcja" id="jak" aria-labelledby="h-jak">
-    <div class="dwie">
-      <div class="wejdz">
-        <p class="pora">Jak to działa</p>
-        <h2 id="h-jak">Trzy stuknięcia dziennie.</h2>
-        <ol class="kroki">
-          <li><b>Otwierasz aplikację.</b> Roślinka już czeka.</li>
-          <li><b>Zaznaczasz, jak się czujesz.</b> Od 1 do 10, jednym ruchem.</li>
-          <li><b>Podlewasz.</b> Wyrasta liść za dzisiejszy dzień.</li>
-        </ol>
-        <p class="kroki-dop">Resztę możesz dodać, jeśli chcesz: sen, co dziś było, notatkę. Nic nie jest obowiązkowe.</p>
-      </div>
-      <div class="wejdz">
-        <p class="sprobuj">Spróbuj tutaj</p>
-        <div class="karta lisc-rog pokaz">
-        <div class="pokaz-roslina" aria-hidden="true"><svg class="roslina" id="roslina" viewBox="0 0 200 300">
-    <ellipse class="kopczyk" cx="100" cy="296" rx="26" ry="5"/>
-    <path class="lodyga" id="lodyga" pathLength="1" d="M100 296 C 95 262, 107 236, 103 206 C 99 176, 106 162, 100 138 C 95 116, 103 96, 101 74 C 100 62, 103 54, 102 44"/>
-    <!-- dzisiejszy pąk (najniżej, żeby był na roślince już przy pokazie): otwiera się po „Podlej roślinkę” -->
-    <g transform="translate(99 250) rotate(-8)"><g class="lisc dzis" id="dzis" data-prog=".18" style="--s:1.2">
-      <path class="galazka" d="M0 0 Q 12 -1 22 -7"/>
-      <circle class="kolko" cx="33" cy="-11" r="12"/>
-      <ellipse class="pak" cx="29" cy="-10" rx="6" ry="3.500" transform="rotate(-18 29 -10)"/>
-      <path class="blaszka" transform="translate(22 -7) rotate(-14)" d="M0 0 C 8 -16 30 -18 44 -4 C 32 10 10 10 0 0Z"/>
-    </g></g>
-    <g transform="translate(104 215) scale(-1 1) rotate(-10)"><g class="lisc l2" data-prog=".32" style="--s:1.05"><path class="galazka" d="M0 0 Q 14 -1 26 -9"/><path class="blaszka" transform="translate(24 -8) rotate(-14)" d="M0 0 C 8 -16 30 -18 44 -4 C 32 10 10 10 0 0Z"/></g></g>
-    <g transform="translate(103 180) rotate(-16)"><g class="lisc l3" data-prog=".46" style="--s:.8"><path class="galazka" d="M0 0 Q 14 -1 26 -9"/><path class="blaszka" transform="translate(24 -8) rotate(-14)" d="M0 0 C 8 -16 30 -18 44 -4 C 32 10 10 10 0 0Z"/></g></g>
-    <g transform="translate(100 150) scale(-1 1) rotate(-14)"><g class="lisc" data-prog=".58" style="--s:1.1"><path class="galazka" d="M0 0 Q 14 -1 26 -9"/><path class="blaszka" transform="translate(24 -8) rotate(-14)" d="M0 0 C 8 -16 30 -18 44 -4 C 32 10 10 10 0 0Z"/></g></g>
-    <g transform="translate(99 118) rotate(-20)"><g class="lisc l2" data-prog=".71" style="--s:.9"><path class="galazka" d="M0 0 Q 14 -1 26 -9"/><path class="blaszka" transform="translate(24 -8) rotate(-14)" d="M0 0 C 8 -16 30 -18 44 -4 C 32 10 10 10 0 0Z"/></g></g>
-    <g transform="translate(101 92) scale(-1 1) rotate(-22)"><g class="lisc l3" data-prog=".81" style="--s:.7"><path class="galazka" d="M0 0 Q 14 -1 26 -9"/><path class="blaszka" transform="translate(24 -8) rotate(-14)" d="M0 0 C 8 -16 30 -18 44 -4 C 32 10 10 10 0 0Z"/></g></g>
-    <g transform="translate(102 66) rotate(-30)"><g class="lisc" data-prog=".91" style="--s:.6"><path class="galazka" d="M0 0 Q 14 -1 26 -9"/><path class="blaszka" transform="translate(24 -8) rotate(-14)" d="M0 0 C 8 -16 30 -18 44 -4 C 32 10 10 10 0 0Z"/></g></g>
-    <g transform="translate(102 44)"><g class="kwiat" id="kwiat">
-      <g class="platki"><ellipse cx="0" cy="-15" rx="8" ry="14"/><ellipse cx="0" cy="-15" rx="8" ry="14" transform="rotate(60)"/><ellipse cx="0" cy="-15" rx="8" ry="14" transform="rotate(120)"/><ellipse cx="0" cy="-15" rx="8" ry="14" transform="rotate(180)"/><ellipse cx="0" cy="-15" rx="8" ry="14" transform="rotate(240)"/><ellipse cx="0" cy="-15" rx="8" ry="14" transform="rotate(300)"/></g>
-      <circle class="srodek" r="7"/>
-    </g></g>
-  </svg></div>
-        <div class="pokaz-pola">
-          <label class="pokaz-pyt" for="nastroj">Jak się dziś czujesz?</label>
-          <div class="pokaz-wynik" aria-hidden="true"><b id="nastroj-liczba">7</b><span>/10</span><em id="nastroj-slowo">dobrze</em></div>
+    <div class="grunt">
+      <div class="grunt-uklad">
+        <div class="panel" id="podlej">
+          <div class="panel-gora">
+            <label class="pokaz-pyt" for="nastroj">Jak się dziś czujesz?</label>
+            <div class="pokaz-wynik" aria-hidden="true"><b id="nastroj-liczba">7</b><span>/10</span><em id="nastroj-slowo">dobrze</em></div>
+          </div>
           <input class="suwak" id="nastroj" type="range" min="1" max="10" step="1" value="7">
           <div class="wsparcie" id="pokaz-wsparcie" hidden>
             <p>Trudny dzień? Telefon zaufania działa całą dobę i jest bezpłatny.</p>
             <a class="btn btn-cieply" href="tel:116111">Zadzwoń: 116 111</a>
           </div>
-          <button type="button" class="btn btn-glowny btn-szeroki" id="podlej-btn">Podlej roślinkę</button>
+          <button type="button" class="btn btn-glowny btn-szeroki btn-duzy" id="podlej-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2c3.2 4 5.6 7 5.6 10.300a5.600 5.600 0 0 1-11.200 0C6.400 10.200 8.800 7.200 12 3.200z"/></svg>
+            Podlej roślinkę
+          </button>
           <p class="pokaz-stan" id="pokaz-stan" role="status" aria-live="polite">To pokaz. Niczego nie zapisujemy.</p>
         </div>
-      </div>
+
+        <div class="panel-bok">
+          <fieldset class="kolory">
+            <legend>Kolor roślinki: <span id="kolor-nazwa">Morski</span></legend>
+            <div class="kolory-rzad" id="kolory">
+              <label><input type="radio" name="motyw" value="morski" checked><span style="--k:#347E8D"></span><i>Morski</i></label>
+              <label><input type="radio" name="motyw" value="zielony"><span style="--k:#49805C"></span><i>Zielony</i></label>
+              <label><input type="radio" name="motyw" value="niebieski"><span style="--k:#4778AA"></span><i>Niebieski</i></label>
+              <label><input type="radio" name="motyw" value="lawenda"><span style="--k:#7A6BB0"></span><i>Lawenda</i></label>
+              <label><input type="radio" name="motyw" value="rozowy"><span style="--k:#AF5B75"></span><i>Różowy</i></label>
+              <label><input type="radio" name="motyw" value="morelowy"><span style="--k:#A4654B"></span><i>Morelowy</i></label>
+            </div>
+            <p class="drobne">Wybierasz kolor, a cała aplikacja idzie za nim. Ta strona też.</p>
+          </fieldset>
+          <ol class="kroki" aria-label="Jak wygląda podlewanie">
+            <li><b>Otwierasz aplikację.</b> Roślinka już czeka.</li>
+            <li><b>Zaznaczasz, jak się czujesz.</b> Jednym ruchem.</li>
+            <li><b>Podlewasz.</b> Wyrasta liść za dzisiejszy dzień.</li>
+          </ol>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 3. Co jest w środku: cztery części dnia -->
-  <div id="srodek">
+  <!-- 2. Co jest w środku: każde miejsce z aplikacji da się tu dotknąć. Wszystko dzieje się tylko w tej karcie przeglądarki. -->
+  <div class="wnetrze" id="srodek">
 
-    <section class="sekcja cecha" aria-labelledby="h-roslinka">
-      <div class="cecha-tekst wejdz">
-        <p class="pora">Rano</p>
-        <h2 id="h-roslinka">Rośnie razem z&nbsp;Tobą. Nigdy nie więdnie.</h2>
-        <p class="wstep">Siedem liści to siedem ostatnich dni. Lepszy dzień daje większy liść, a trudny też daje liść.</p>
-        <ul class="punkty">
-          <li>Dzień bez wpisu to odpoczynek. Roślinka nic nie traci.</li>
-          <li>Nie ma serii do utrzymania ani kar za przerwę.</li>
-          <li>Kwiat otwiera się, gdy podlejesz trzy razy w tygodniu.</li>
-        </ul>
-      </div>
-      <div class="kadr k-niebo wejdz">
-        <div class="tel"><img src="img/ekran-dom.webp" alt="Ekran Dom: roślinka z siedmioma liśćmi i przycisk „Podlej roślinkę”" width="375" height="760" loading="lazy" decoding="async"></div>
-        <div class="tel t-niz"><img src="img/ekran-nastroj.webp" alt="Ekran podlewania: pytanie „Jak się dziś czujesz?” i suwak w kształcie łodygi" width="375" height="760" loading="lazy" decoding="async"></div>
-      </div>
-    </section>
+    <p class="wnetrze-wstep">Niżej są kawałki aplikacji, które działają na tej stronie. Nic z tego, co tu zrobisz, nie jest zapisywane ani wysyłane.</p>
 
-    <section class="sekcja cecha odwr" aria-labelledby="h-tracker">
-      <div class="cecha-tekst wejdz">
-        <p class="pora">W ciągu tygodnia</p>
-        <h2 id="h-tracker">Zobacz, w jakie dni bywa Ci lepiej.</h2>
-        <p class="wstep">Tracker zbiera Twoje wpisy w jeden obraz tygodnia. Po kilku tygodniach pokazuje, co się u Ciebie powtarza.</p>
-        <ul class="punkty">
-          <li>Na przykład: „W dni z ruchem bywa Ci lepiej”.</li>
-          <li>Wniosek pojawia się dopiero, gdy jest dość danych.</li>
-          <li>To opis Twoich dni. Nigdy diagnoza.</li>
-        </ul>
-      </div>
-      <div class="kadr k-pole wejdz">
-        <div class="tel"><img src="img/ekran-tracker.webp" alt="Ekran Tracker: tydzień w skrócie, średnia 7,0 i siedem słupków" width="375" height="760" loading="lazy" decoding="async"></div>
-        <div class="tel t-niz"><img src="img/ekran-wnioski.webp" alt="Ekran Tracker: wniosek „W dni z ruchem bywa Ci lepiej”" width="375" height="760" loading="lazy" decoding="async"></div>
-      </div>
-    </section>
-
-    <section class="sekcja cecha" aria-labelledby="h-skrytka">
-      <div class="cecha-tekst wejdz">
-        <p class="pora">Wieczorem</p>
+    <!-- Skrytka -->
+    <section class="sekcja rozdzial" id="skrytka" data-miejsce="skrytka" aria-labelledby="h-skrytka">
+      <div class="rozdzial-tekst">
+        <p class="miejsce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3.5h7"/><path d="M9.2 3.5v2.3C7.1 6.6 5.6 8.2 5.6 10.6v6.6a2.8 2.8 0 0 0 2.8 2.8h7.2a2.8 2.8 0 0 0 2.8-2.8v-6.6c0-2.4-1.5-4-3.6-4.8V3.5"/><path d="M10.3 13.2h.01M13.8 16h.01M14.2 11.6h.01"/></svg>Skrytka</p>
         <h2 id="h-skrytka">Myśli, które widzisz tylko Ty.</h2>
-        <p class="wstep">Skrytka to miejsce na to, co siedzi w głowie. Zapisujesz i chowasz albo puszczasz z wiatrem.</p>
+        <p class="wstep">Miejsce na to, co siedzi w głowie. Zapisujesz i chowasz albo puszczasz z wiatrem.</p>
         <ul class="punkty">
           <li>„Puść z wiatrem” niczego nie zapisuje. Myśl odlatuje jak liść.</li>
-          <li>Słoik dobrych chwil zbiera małe rzeczy, które się udały.</li>
           <li>Asystent czyta myśl tylko wtedy, gdy o to poprosisz.</li>
+          <li>Obok jest słoik na małe rzeczy, które się udały.</li>
         </ul>
       </div>
-      <div class="kadr k-grunt wejdz">
-        <div class="tel"><img src="img/ekran-skrytka.webp" alt="Ekran Skrytka: pole na myśl oraz przyciski „Schowaj” i „Puść z wiatrem”" width="375" height="760" loading="lazy" decoding="async"></div>
+      <div class="rozdzial-widzet">
+        <div class="karta lisc-rog skrytka">
+          <label class="pyt" for="mysl">Co Ci chodzi po głowie?</label>
+          <div class="mysl-pole">
+            <textarea id="mysl" rows="4" maxlength="300" placeholder="Napisz cokolwiek. Ta strona niczego nie wysyła."></textarea>
+            <span class="lot" id="lot" aria-hidden="true"></span>
+          </div>
+          <div class="wsparcie" id="mysl-wsparcie" hidden>
+            <p>To brzmi naprawdę ciężko. Nie musisz zostawać z tym w pojedynkę. Telefon zaufania jest bezpłatny i działa całą dobę.</p>
+            <a class="btn btn-cieply" href="tel:116111">Zadzwoń: 116 111</a>
+          </div>
+          <div class="rzad">
+            <button type="button" class="btn btn-cichy" id="mysl-pusc">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-14 14z"/><path d="M5 19 13 11"/></svg>
+              Puść z wiatrem
+            </button>
+            <button type="button" class="btn btn-glowny" id="mysl-schowaj">Schowaj</button>
+          </div>
+          <p class="drobne" id="mysl-stan" role="status" aria-live="polite">Tekst zostaje w tej karcie przeglądarki i znika po odświeżeniu strony.</p>
+          <ul class="mysli" id="mysli" aria-label="Schowane myśli"></ul>
+        </div>
+
+        <!-- słoik dobrych chwil: mała nocna scena, bo świetliki najlepiej widać po zmroku -->
+        <div class="zmrok sloik-scena lisc-rog">
+          <span class="swietlik s1" aria-hidden="true"></span><span class="swietlik s2" aria-hidden="true"></span><span class="swietlik s3" aria-hidden="true"></span>
+          <button type="button" class="sloik" id="sloik" aria-label="Wylosuj dobrą chwilę ze słoika">
+            <svg viewBox="0 0 80 100" aria-hidden="true">
+              <rect class="sl-wieczko" x="24" y="5" width="32" height="11" rx="4"/>
+              <path class="sl-szklo" d="M27 16v6C17 26 12 34 12 44v36a12 12 0 0 0 12 12h32a12 12 0 0 0 12-12V44c0-10-5-18-15-22v-6z"/>
+              <path class="sl-blask" d="M20 46c0-6 2-10 6-13"/>
+              <g class="sw"><circle class="sw-p" cx="30" cy="54" r="8"/><circle cx="30" cy="54" r="2.8"/></g>
+              <g class="sw"><circle class="sw-p" cx="50" cy="44" r="7"/><circle cx="50" cy="44" r="2.400"/></g>
+              <g class="sw"><circle class="sw-p" cx="42" cy="68" r="9"/><circle cx="42" cy="68" r="3.200"/></g>
+              <g class="sw"><circle class="sw-p" cx="56" cy="76" r="6"/><circle cx="56" cy="76" r="2.200"/></g>
+              <g class="sw"><circle class="sw-p" cx="25" cy="78" r="6"/><circle cx="25" cy="78" r="2"/></g>
+            </svg>
+          </button>
+          <div class="sloik-tekst">
+            <h3>Słoik dobrych chwil</h3>
+            <p id="sloik-chwila" role="status" aria-live="polite">Stuknij słoik, żeby wylosować chwilę.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="sekcja cecha odwr" aria-labelledby="h-wsparcie">
-      <div class="cecha-tekst wejdz">
-        <p class="pora">Gdy jest trudniej</p>
-        <h2 id="h-wsparcie">Pomoc jest od razu, nie trzy ekrany dalej.</h2>
-        <p class="wstep">Przycisk SOS jest na każdym ekranie. Gdy zaznaczysz trudny dzień, wsparcie pokazuje się samo.</p>
+    <!-- Tracker -->
+    <section class="sekcja rozdzial odwr" id="tracker" data-miejsce="tracker" aria-labelledby="h-tracker">
+      <div class="rozdzial-tekst">
+        <p class="miejsce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5h17"/><rect x="5" y="13.5" width="3" height="7" rx="1.5"/><rect x="10.5" y="8.5" width="3" height="12" rx="1.5"/><rect x="16" y="15" width="3" height="5.5" rx="1.5"/></svg>Tracker</p>
+        <h2 id="h-tracker">Zobacz, w jakie dni bywa Ci lepiej.</h2>
+        <p class="wstep">Każde podlanie to jeden słupek. Po kilku tygodniach aplikacja pokazuje, co się u Ciebie powtarza.</p>
         <ul class="punkty">
-          <li>116 111: telefon zaufania dla dzieci i młodzieży, bezpłatny, całą dobę.</li>
-          <li>Minuta oddechu z roślinką, z dźwiękiem deszczu albo lasu.</li>
-          <li>Asystent Wsparcia to program do rozmowy, nie terapeuta. I mówi to wprost.</li>
+          <li>Wniosek pojawia się dopiero, gdy jest dość wpisów.</li>
+          <li>To opis Twoich dni. Nigdy diagnoza.</li>
+          <li>Możesz powiedzieć, że wniosek do Ciebie nie pasuje.</li>
         </ul>
       </div>
-      <div class="kadr k-cieply wejdz">
-        <div class="tel"><img src="img/ekran-oddech.webp" alt="Ekran „Oddychaj z roślinką”: kwiat w kole i wybór dźwięku" width="375" height="760" loading="lazy" decoding="async"></div>
-        <div class="tel t-niz"><img src="img/ekran-asystent.webp" alt="Ekran Asystenta: powitanie i trzy gotowe tematy rozmowy" width="375" height="760" loading="lazy" decoding="async"></div>
+      <div class="rozdzial-widzet">
+        <div class="pole-koloru lisc-rog" id="tydzien">
+          <h3>Twój tydzień w skrócie</h3>
+          <p class="pole-liczba"><b id="tydzien-srednia">7,0</b><span>/10 · <span id="tydzien-opis">średnia z 6 dni</span></span></p>
+          <ol class="slupki" id="slupki" aria-label="Nastrój w ostatnich siedmiu dniach"></ol>
+          <p class="pole-dop" id="tydzien-dzis">Dzisiejszy słupek czeka. <a href="#podlej">Podlej roślinkę na górze strony</a>, a pojawi się tutaj.</p>
+        </div>
+        <article class="karta lisc-rog wniosek" aria-labelledby="h-wniosek">
+          <p class="etykieta"><span class="kropka" aria-hidden="true"></span>Ruch · Wyraźnie · 68 wpisów</p>
+          <h3 id="h-wniosek">W dni z ruchem bywa Ci lepiej</h3>
+          <dl class="porownanie">
+            <div><dt>bez ruchu</dt><dd><span class="pas" style="--w:60%"></span><b>6,0</b></dd></div>
+            <div class="mocny"><dt>z ruchem</dt><dd><span class="pas" style="--w:72%"></span><b>7,2</b></dd></div>
+          </dl>
+          <details class="skad">
+            <summary>Skąd to może się brać?</summary>
+            <p>Porównujemy dni, w których zaznaczasz ruch, z pozostałymi. To opis Twoich dni, a nie dowód, że jedno wynika z drugiego. W lepszy dzień po prostu łatwiej się ruszyć.</p>
+          </details>
+          <div class="rzad" role="group" aria-label="Czy ten wniosek do Ciebie pasuje?">
+            <button type="button" class="btn btn-cichy" data-wniosek="tak" aria-pressed="false">Pasuje do mnie</button>
+            <button type="button" class="btn btn-cichy" data-wniosek="nie" aria-pressed="false">Nie pasuje</button>
+          </div>
+          <p class="drobne" id="wniosek-stan" role="status" aria-live="polite">Przykładowe dane. W aplikacji pierwszy wniosek pojawia się po około trzech tygodniach wpisów.</p>
+        </article>
       </div>
     </section>
+
+    <!-- Wsparcie -->
+    <section class="sekcja rozdzial" id="wsparcie" data-miejsce="sos" aria-labelledby="h-wsparcie">
+      <div class="rozdzial-tekst">
+        <p class="miejsce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>SOS</p>
+        <h2 id="h-wsparcie">Pomoc jest od razu, nie trzy ekrany dalej.</h2>
+        <p class="wstep">Przycisk SOS jest na każdym ekranie. Gdy zaznaczysz trudny dzień, wsparcie pokazuje się samo.</p>
+        <div class="numery">
+          <a class="numer cieply" href="tel:116111"><b>116 111</b><span>Telefon zaufania dla dzieci i młodzieży. Bezpłatny, całą dobę.</span></a>
+          <a class="numer" href="tel:112"><b>112</b><span>Numer alarmowy, gdy zagrożone jest życie.</span></a>
+        </div>
+        <p class="drobne">Asystent Wsparcia w aplikacji to program do rozmowy, nie terapeuta. I mówi to wprost.</p>
+      </div>
+      <div class="rozdzial-widzet">
+        <div class="karta lisc-rog oddech" id="oddech">
+          <h3>Oddychaj z roślinką</h3>
+          <p class="oddech-opis">Kwiat się otwiera: wdech. Zamyka: wydech.</p>
+          <div class="oddech-kolo" aria-hidden="true">
+            <svg class="oddech-kwiat" id="oddech-kwiat" viewBox="-40 -40 80 80">
+              <g class="platki"><ellipse cx="0" cy="-15" rx="8" ry="14"/><ellipse cx="0" cy="-15" rx="8" ry="14" transform="rotate(60)"/><ellipse cx="0" cy="-15" rx="8" ry="14" transform="rotate(120)"/><ellipse cx="0" cy="-15" rx="8" ry="14" transform="rotate(180)"/><ellipse cx="0" cy="-15" rx="8" ry="14" transform="rotate(240)"/><ellipse cx="0" cy="-15" rx="8" ry="14" transform="rotate(300)"/></g>
+              <circle class="srodek-kwiatu" r="7"/>
+            </svg>
+          </div>
+          <p class="oddech-faza" id="oddech-faza" role="status" aria-live="polite">Usiądź wygodnie</p>
+          <p class="oddech-pod" id="oddech-pod">Trzy spokojne oddechy, około pół minuty.</p>
+          <button type="button" class="btn btn-glowny btn-szeroki" id="oddech-btn">Zacznij</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testy i Blog -->
+    <section class="sekcja" aria-labelledby="h-jeszcze">
+      <h2 class="h-maly" id="h-jeszcze">I jeszcze dwa miejsca.</h2>
+      <div class="pary">
+        <article class="karta lisc-rog para" id="testy" data-miejsce="testy" aria-labelledby="h-testy">
+          <p class="miejsce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V3.5"/><path d="M12 5h6.3l2.2 2.3-2.2 2.3H12"/><path d="M12 12H5.7l-2.2 2.3 2.2 2.3H12"/></svg>Testy</p>
+          <h3 id="h-testy">Dwa krótkie testy: samopoczucie i osobowość</h3>
+          <fieldset class="zdanie">
+            <legend><span>Jak trafnie to zdanie Cię opisuje?</span>„Jestem duszą towarzystwa”</legend>
+            <div class="wybor jedna" id="odpowiedzi">
+              <label><input type="radio" name="zdanie" value="1"><span>Całkowicie nietrafnie</span></label>
+              <label><input type="radio" name="zdanie" value="2"><span>Raczej nietrafnie</span></label>
+              <label><input type="radio" name="zdanie" value="3"><span>Trochę tak, trochę nie</span></label>
+              <label><input type="radio" name="zdanie" value="4"><span>Raczej trafnie</span></label>
+              <label><input type="radio" name="zdanie" value="5"><span>Całkowicie trafnie</span></label>
+            </div>
+          </fieldset>
+          <div class="bieguny" id="bieguny" hidden>
+            <div class="bieguny-os"><span class="punkt" id="punkt"></span></div>
+            <div class="bieguny-opis"><span>cisza i małe grono</span><span>ludzie i rozmowy</span></div>
+            <p>W aplikacji takich zdań jest 20. Wynik to pięć cech, każda jako punkt między dwoma biegunami. Żaden koniec nie jest lepszy.</p>
+          </div>
+          <p class="drobne">Wynik to podpowiedź, nigdy diagnoza. Test osobowości jest dla osób od 16 lat.</p>
+        </article>
+
+        <article class="karta lisc-rog para" id="blog" data-miejsce="blog" aria-labelledby="h-blog">
+          <p class="miejsce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5h17"/><path d="M7.5 20.5v-5"/><path d="M7.5 15.5c-1.9 0-3.1-1.1-3.1-2.8 1.9 0 3.1 1.1 3.1 2.8zM7.5 15.5c1.9 0 3.1-1.1 3.1-2.8-1.9 0-3.1 1.1-3.1 2.8z"/><path d="M16 20.5v-7.5"/><path d="M16 13c-2.1 0-3.5-1.3-3.5-3.1 2.1 0 3.5 1.3 3.5 3.1zM16 13c2.1 0 3.5-1.3 3.5-3.1-2.1 0-3.5 1.3-3.5 3.1z"/></svg>Blog</p>
+          <h3 id="h-blog">Anonimowe wpisy innych osób</h3>
+          <ul class="wpisy" id="wpisy"></ul>
+          <p class="drobne">Każdy pisze pod pseudonimem rośliny. Wpis jest sprawdzany przed publikacją. Te trzy są wymyślone.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Zrzuty: tak to wygląda w telefonie -->
+    <section class="sekcja" id="ekrany" aria-labelledby="h-ekrany">
+      <h2 class="h-maly" id="h-ekrany">A tak wygląda całość.</h2>
+      <ul class="rzad-tel">
+        <li><div class="tel"><img src="img/ekran-dom.webp" alt="Ekran Dom: roślinka z siedmioma liśćmi i przycisk „Podlej roślinkę”" width="375" height="760" loading="lazy" decoding="async"></div></li>
+        <li><div class="tel"><img src="img/ekran-nastroj.webp" alt="Ekran podlewania: pytanie „Jak się dziś czujesz?” i suwak w kształcie łodygi" width="375" height="760" loading="lazy" decoding="async"></div></li>
+        <li><div class="tel"><img src="img/ekran-tracker.webp" alt="Ekran Tracker: tydzień w skrócie i siedem słupków" width="375" height="760" loading="lazy" decoding="async"></div></li>
+        <li><div class="tel"><img src="img/ekran-skrytka.webp" alt="Ekran Skrytka: pole na myśl oraz przyciski „Schowaj” i „Puść z wiatrem”" width="375" height="760" loading="lazy" decoding="async"></div></li>
+        <li><div class="tel"><img src="img/ekran-dom-noc.webp" alt="Ekran Dom nocą: ciemne niebo z księżycami" width="375" height="760" loading="lazy" decoding="async"></div></li>
+      </ul>
+      <p class="drobne">Zrzuty z prototypu. Dane na ekranach są wymyślone. Wieczorem aplikacja sama robi się nocna.</p>
+    </section>
+
+    <!-- pasek zakładek jak w aplikacji: trzyma się dołu ekranu, dopóki widać rozdziały (position: sticky, bez skryptu) -->
+    <nav class="zakladki" id="zakladki" aria-label="Miejsca w aplikacji">
+      <span class="zakladki-znak" id="zakladki-znak" aria-hidden="true"></span>
+      <a href="#tresc" data-do="dom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.5a11.5 11.5 0 0 1 16 0"/><path d="M12 17.5v-6"/><path d="M12 11.5c0-3 2-4.7 5-4.7 0 3-2 4.7-5 4.7z"/><path d="M12 13.5c0-2.3-1.6-3.7-4-3.7 0 2.3 1.6 3.7 4 3.7z"/></svg><span>Dom</span></a>
+      <a href="#skrytka" data-do="skrytka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3.5h7"/><path d="M9.2 3.5v2.3C7.1 6.6 5.6 8.2 5.6 10.6v6.6a2.8 2.8 0 0 0 2.8 2.8h7.2a2.8 2.8 0 0 0 2.8-2.8v-6.6c0-2.4-1.5-4-3.6-4.8V3.5"/><path d="M10.3 13.2h.01M13.8 16h.01M14.2 11.6h.01"/></svg><span>Skrytka</span></a>
+      <a href="#tracker" data-do="tracker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5h17"/><rect x="5" y="13.5" width="3" height="7" rx="1.5"/><rect x="10.5" y="8.5" width="3" height="12" rx="1.5"/><rect x="16" y="15" width="3" height="5.5" rx="1.5"/></svg><span>Tracker</span></a>
+      <a href="#testy" data-do="testy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V3.5"/><path d="M12 5h6.3l2.2 2.3-2.2 2.3H12"/><path d="M12 12H5.7l-2.2 2.3 2.2 2.3H12"/></svg><span>Testy</span></a>
+      <a href="#blog" data-do="blog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5h17"/><path d="M7.5 20.5v-5"/><path d="M7.5 15.5c-1.9 0-3.1-1.1-3.1-2.8 1.9 0 3.1 1.1 3.1 2.8zM7.5 15.5c1.9 0 3.1-1.1 3.1-2.8-1.9 0-3.1 1.1-3.1 2.8z"/><path d="M16 20.5v-7.5"/><path d="M16 13c-2.1 0-3.5-1.3-3.5-3.1 2.1 0 3.5 1.3 3.5 3.1zM16 13c2.1 0 3.5-1.3 3.5-3.1-2.1 0-3.5 1.3-3.5 3.1z"/></svg><span>Blog</span></a>
+    </nav>
 
   </div>
 
-  <!-- 4. Kolory: sześć motywów i noc -->
-  <section class="sekcja pas-jasny" id="kolory" aria-labelledby="h-kolory">
-    <div class="srodkiem wejdz">
-      <p class="pora">Twoja roślinka</p>
-      <h2 id="h-kolory">Sześć kolorów. Wieczorem robi się noc.</h2>
-      <p class="wstep">Wybierasz kolor roślinki, a cała aplikacja idzie za nim. Niebo zmienia się z porą dnia.</p>
-      <ul class="probki" aria-label="Kolory roślinki">
-        <li style="--k:#347E8D">Morski</li>
-        <li style="--k:#49805C">Zielony</li>
-        <li style="--k:#4778AA">Niebieski</li>
-        <li style="--k:#7A6BB0">Lawenda</li>
-        <li style="--k:#AF5B75">Różowy</li>
-        <li style="--k:#A4654B">Morelowy</li>
-      </ul>
-    </div>
-    <ul class="rzad-tel wejdz">
-      <li><div class="tel"><img src="img/ekran-dom-lawenda.webp" alt="Ekran Dom w kolorze lawendowym" width="375" height="760" loading="lazy" decoding="async"></div></li>
-      <li><div class="tel"><img src="img/ekran-dom-morelowy.webp" alt="Ekran Dom w kolorze morelowym" width="375" height="760" loading="lazy" decoding="async"></div></li>
-      <li><div class="tel"><img src="img/ekran-dom-zielony.webp" alt="Ekran Dom w kolorze zielonym" width="375" height="760" loading="lazy" decoding="async"></div></li>
-      <li><div class="tel"><img src="img/ekran-dom-noc.webp" alt="Ekran Dom nocą: ciemne niebo z księżycami" width="375" height="760" loading="lazy" decoding="async"></div></li>
-    </ul>
-  </section>
-
-  <!-- 5. Jeszcze dwa miejsca: Testy i Blog -->
-  <section class="sekcja" aria-labelledby="h-jeszcze">
-    <h2 class="h-maly wejdz" id="h-jeszcze">I jeszcze dwa miejsca.</h2>
-    <div class="pary">
-      <article class="para wejdz">
-        <div class="kadr k-pole"><div class="tel"><img src="img/ekran-testy.webp" alt="Ekran Testy: test samopoczucia i test osobowości" width="375" height="760" loading="lazy" decoding="async"></div></div>
-        <h3>Testy</h3>
-        <p>Dwa krótkie, sprawdzone testy: samopoczucie i osobowość. Wynik to podpowiedź, nigdy diagnoza.</p>
-      </article>
-      <article class="para wejdz">
-        <div class="kadr k-grunt"><div class="tel"><img src="img/ekran-blog.webp" alt="Ekran Blog: lista anonimowych wpisów" width="375" height="760" loading="lazy" decoding="async"></div></div>
-        <h3>Blog</h3>
-        <p>Anonimowe wpisy innych osób, pod pseudonimami roślin. Każdy wpis jest sprawdzany przed publikacją.</p>
-      </article>
-    </div>
-    <p class="drobne">Wszystkie zrzuty pochodzą z prototypu. Dane na ekranach są wymyślone.</p>
-  </section>
-
-  <!-- 6. WIECZÓR. Zasady i słowo do rodziców -->
+  <!-- 3. WIECZÓR. Zasady i słowo do rodziców -->
   <section class="sekcja wieczor" id="zasady" aria-labelledby="h-zasady">
-    <div class="wejdz">
-      <p class="pora">Bezpieczeństwo</p>
+    <div>
       <h2 id="h-zasady">Czego pilnujemy.</h2>
     </div>
     <dl class="zasady">
-      <div class="wejdz"><dt>Roślinka nigdy nie więdnie.</dt><dd>Poczucie winy szkodzi. Dlatego opuszczony dzień niczego nie zabiera.</dd></div>
-      <div class="wejdz"><dt>Pomoc jest zawsze pod ręką.</dt><dd>SOS z numerami 116 111 i 112 jest na każdym ekranie, także tutaj.</dd></div>
-      <div class="wejdz"><dt>To nie jest terapia.</dt><dd>ReLeaf niczego nie diagnozuje i nie zastępuje psychologa ani lekarza.</dd></div>
-      <div class="wejdz"><dt>Twoje wpisy są Twoje.</dt><dd>Możesz je pobrać albo usunąć jednym przyciskiem. Bez reklam.</dd></div>
+      <div><dt>Roślinka nigdy nie więdnie.</dt><dd>Poczucie winy szkodzi. Dlatego opuszczony dzień niczego nie zabiera.</dd></div>
+      <div><dt>Pomoc jest zawsze pod ręką.</dt><dd>SOS z numerami 116 111 i 112 jest na każdym ekranie, także tutaj.</dd></div>
+      <div><dt>To nie jest terapia.</dt><dd>ReLeaf niczego nie diagnozuje i nie zastępuje psychologa ani lekarza.</dd></div>
+      <div><dt>Twoje wpisy są Twoje.</dt><dd>Możesz je pobrać albo usunąć jednym przyciskiem. Bez reklam.</dd></div>
     </dl>
 
-    <aside class="rodzice lisc-rog wejdz" aria-labelledby="h-rodzice">
+    <aside class="rodzice lisc-rog" aria-labelledby="h-rodzice">
       <h3 id="h-rodzice">Dla rodziców i opiekunów</h3>
       <p>ReLeaf to dzienniczek samopoczucia, a nie leczenie. Osoby w wieku 13–15 lat zapisujemy na testy tylko za Państwa zgodą: prośba przychodzi na Państwa adres, a adresu dziecka nie zbieramy.</p>
       <p data-kontakt hidden>Pytania? Proszę napisać: <a data-kontakt-link href="#"></a>.</p>
     </aside>
   </section>
 
-  <!-- 7. NOC: zespół, pytania, zapisy. Ciemne kolory są tylko w tym bloku (.noc). -->
+  <!-- 4. NOC: zespół, pytania, zapisy. Ciemne kolory są tylko w tym bloku (.noc). -->
   <div class="noc">
-    <div class="zmierzch" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M27 4a16 16 0 1 0 9 22A13 13 0 0 1 27 4z"/></svg></div>
+    <!-- zmierzch i trzy księżyce, jak wieczorem w aplikacji -->
+    <div class="zmierzch" aria-hidden="true"><span class="ksiezyc k1"></span><span class="ksiezyc k2"></span><span class="ksiezyc k3"></span></div>
 
     <section class="sekcja" id="zespol" aria-labelledby="h-zespol">
       <div class="dwie gora-rowno">
-        <div class="wejdz">
-          <p class="pora">Zespół</p>
+        <div>
           <h2 id="h-zespol">Robimy to dla ludzi w naszym wieku.</h2>
           <p class="wstep">ReLeaf zaczął się na szkolnych praktykach. Jest nas pięciu, sami chodzimy do szkoły i wiemy, jak wygląda gorszy tydzień.</p>
         </div>
-        <div class="wejdz" id="zespol-lista"></div>
+        <div id="zespol-lista"></div>
       </div>
     </section>
 
     <section class="sekcja" id="pytania" aria-labelledby="h-pytania">
       <div class="dwie gora-rowno">
-        <div class="wejdz">
-          <p class="pora">Pytania</p>
+        <div>
           <h2 id="h-pytania">Zanim się zapiszesz.</h2>
         </div>
-        <div class="faq wejdz">
+        <div class="faq">
           <details><summary>Kiedy ruszają testy?</summary><p>Nie mamy jeszcze daty. Napiszemy na podany adres, gdy aplikacja będzie gotowa do testów.</p></details>
           <details><summary>Co robi tester?</summary><p>Dostaje aplikację wcześniej niż inni, używa jej po swojemu i mówi nam, co działa, a co przeszkadza.</p></details>
           <details><summary>Czy to coś kosztuje?</summary><p>Nie. Udział w testach jest bezpłatny.</p></details>
@@ -279,12 +335,11 @@
 
     <section class="sekcja" id="zapisy" aria-labelledby="h-zapisy">
       <div class="dwie gora-rowno">
-        <div class="wejdz">
-          <p class="pora">Zamknięte testy</p>
+        <div>
           <h2 id="h-zapisy">Zapisz się i&nbsp;zobacz ReLeaf przed innymi.</h2>
           <p class="wstep">Szukamy osób w wieku 13–19 lat. Najpierw jedno pytanie, żeby nie zbierać zbędnych danych.</p>
         </div>
-      <form class="karta lisc-rog zapis wejdz" id="zapis" novalidate>
+      <form class="karta lisc-rog zapis" id="zapis" novalidate>
       <fieldset class="krok" id="krok-wiek">
         <legend>Ile masz lat?</legend>
         <div class="wybor" id="wiek-wybor">
@@ -369,6 +424,27 @@
   </div>
 </main>
 
+<!-- pasek przewijania z listkiem (komputer), jak w aplikacji: js/pasek.js -->
+<div class="releaf-scrollbar" hidden>
+  <div class="rl-guide" aria-hidden="true"></div>
+  <div class="rl-handle" aria-hidden="true">
+    <svg class="rl-leaf" viewBox="0 0 32 64" width="32" height="64">
+      <defs>
+        <linearGradient id="rl-leaf-g" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="var(--leaf-light)"/>
+          <stop offset=".5" stop-color="var(--leaf-mid)"/>
+          <stop offset=".5" stop-color="var(--leaf-deep)" stop-opacity=".92"/>
+          <stop offset="1" stop-color="var(--leaf-deep)"/>
+        </linearGradient>
+      </defs>
+      <path class="rl-blade" d="M16 2C21 10 29 17 29 30C29 43 22 51 16 56C10 51 3 43 3 30C3 17 11 10 16 2Z" fill="url(#rl-leaf-g)"/>
+      <path class="rl-veins" d="M16 7V62M16 22C13 20 10 18 8 15M16 22C19 20 22 18 24 15M16 33C12 31 8 29 5.5 25M16 33C20 31 24 29 26.5 25M16 44C12.5 42.5 9.5 40.5 7.5 37.5M16 44C19.5 42.5 22.5 40.5 24.5 37.5"/>
+    </svg>
+  </div>
+  <input class="rl-range" type="range" min="0" max="1000" value="0" step="1"
+    aria-label="Pasek przewijania" aria-controls="tresc" aria-orientation="vertical">
+</div>
+
 <dialog class="sos-okno" id="sos" aria-labelledby="sos-tytul">
   <h2 id="sos-tytul">Potrzebujesz wsparcia teraz?</h2>
   <p>Rozmowa naprawdę może pomóc. Oba numery są bezpłatne.</p>
@@ -377,6 +453,8 @@
   <button type="button" class="btn btn-cichy btn-szeroki" data-sos-zamknij>Zamknij</button>
 </dialog>
 
+<script src="js/roslina-scena.js" defer></script>
 <script src="js/strona.js" defer></script>
+<script src="js/pasek.js" defer></script>
 </body>
 </html>
