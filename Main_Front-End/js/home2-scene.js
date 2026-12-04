@@ -1126,7 +1126,8 @@
     }
 
     // bliski łuk: jednolity grunt (ten sam kolor co --planet w CSS), jaśniejszy przy krawędzi
-    const g = ctx.createRadialGradient(cx, cy, R - 46, cx, cy, R);
+    // Math.max: w pierwszej klatce ekran może mieć jeszcze szerokość 0, wtedy R ≈ 23 px i ujemny promień wywraca całą scenę
+    const g = ctx.createRadialGradient(cx, cy, Math.max(0, R - 46), cx, cy, R);
     g.addColorStop(0, rgba(SC.near)); g.addColorStop(1, rgba(mixC(SC.near, SC.rim, .7)));
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fill();
     ctx.fillStyle = rgba(SC.near); ctx.fillRect(0, Math.min(CH, arcY(CW * .5) + 150), CW, CH);
