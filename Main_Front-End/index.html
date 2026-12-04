@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SCI++ — ekrany</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>ReLeaf — ekrany</title>
+  <link rel="icon" type="image/png" href="img/favicon-64.png">
+  <!-- czcionki z własnego serwera (css/fonts.css + fonts/), bez połączeń z Google: narzedzia/pobierz-czcionki.js -->
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/tokens.css">
   <script src="js/theme.js"></script>
   <!-- Spis ekranów prototypu (dla zespołu) -->
@@ -25,16 +25,23 @@
     a:hover { border-color: var(--primary); }
     a small { font-weight: 500; color: var(--text-muted); }
     a.main { border-color: var(--primary); background: rgba(var(--primary-rgb), .08); }
+    .logo { display: block; width: 180px; height: auto; margin: 0 0 18px -8px; }
   </style>
 </head>
 <body>
   <main>
-    <h1>Prototyp SCI++</h1>
+    <img class="logo" src="img/releaf-logo.webp" alt="ReLeaf" width="180" height="158">
+    <h1>Prototyp ReLeaf</h1>
     <p>Ekrany designu. Najlepiej oglądać w widoku telefonu.</p>
     <ul>
       <li><a class="main" href="aplikacja.html">Aplikacja — wszystkie zakładki <small>aplikacja.html</small></a></li>
+      <li><a href="porownanie.html">Strona główna — 3 wersje (wybrana: A) <small>porownanie.html</small></a></li>
       <li><a href="logowanie.html">Logowanie <small>logowanie.html</small></a></li>
       <li><a href="rejestracja.html">Rejestracja <small>rejestracja.html</small></a></li>
+      <li><a href="aplikacja.html#/testy">Testy: WHO-5 i Big Five (zakładka w aplikacji) <small>aplikacja.html#/testy</small></a></li>
+      <li><a href="aplikacja.html?widok=statyczny#/testy">Testy z przykładową historią <small>aplikacja.html?widok=statyczny#/testy</small></a></li>
+      <li><a href="regulamin.html">Regulamin (wersja robocza) <small>regulamin.html</small></a></li>
+      <li><a href="polityka-prywatnosci.html">Polityka prywatności (wersja robocza) <small>polityka-prywatnosci.html</small></a></li>
       <li><a href="strona-glowna.html">Strona główna — gałąź w tle <small>strona-glowna.html</small></a></li>
       <li><a href="strona-glowna-2.html">Strona główna — roślinka na górze <small>strona-glowna-2.html</small></a></li>
       <li><a href="nastroj.html">Podlewanie: jak się czujesz? (sam ekran) <small>nastroj.html</small></a></li>

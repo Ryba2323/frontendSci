@@ -4,8 +4,11 @@
  * Celowo mało tekstu: jedno pole i dwa przyciski.
  *   • „Schowaj” — myśl trafia na listę (tylko dla Ciebie; w aplikacji szyfrowana, plan: Supabase + szyfrowanie na urządzeniu),
  *   • „Puść z wiatrem” — myśl odlatuje jak liść i NIGDZIE się nie zapisuje (technika „liście na strumieniu”).
- * Wpis na liście jest zwinięty (data + 3 linijki); stuknięcie rozwija go i pokazuje „Zapytaj Asystenta” i „Usuń”.
+ * Wpisy leżą w dwóch kolumnach (zwinięte: data + 4 linijki); stuknięcie rozwija wpis na całą szerokość
+ * i pokazuje „Zapytaj Asystenta” (najpierw zgoda, potem myśl leci liściem do Asystenta — js/asystent.js) i „Usuń”.
+ * Przy pierwszym otwarciu Skrytka dostaje kilka przykładowych myśli (MAKIETA — żeby nie była pusta).
  * Słowa kryzysowe (js/moderacja.js) nie blokują zapisu — Skrytka jest prywatna — ale od razu pokazujemy 116 111.
+ * Słowa o krzywdzie („boję się wracać do domu”) pokazują kartę „to nigdy nie jest Twoja wina” z 116 111 i 112.
  *
  * PROTOTYP: wpisy są w localStorage (`sci.skrytka`) tej przeglądarki, bez szyfrowania.
  * window.Skrytka: add({ text, from, mood }) — dodaje wpis (np. notatkę z podlewania), list(), focus()
@@ -16,7 +19,7 @@
   const root = document.getElementById('skrytka-root');
   const $ = (s, r = root) => r.querySelector(s);
   const { toast, haptic } = window.AuthCommon;
-  const Mod = window.Moderacja || { check: () => ({ verdict: 'ok', hits: [] }) };
+  const Mod = window.Moderacja || { check: () => ({ verdict: 'ok', hits: [], krzywda: false }), krzywdaCard: () => '' };
   const view = new URLSearchParams(location.search).get('widok');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !!view;
 
@@ -32,10 +35,24 @@
     'Czego się teraz obawiasz?',
     'Czego teraz potrzebujesz?',
   ];
+  // MAKIETA: przykładowe myśli przy pierwszym otwarciu (w aplikacji Skrytka startuje pusta)
+  const DEMO = [
+    ['Znowu pokłóciłam się z mamą o oceny. Czuję, że cokolwiek zrobię, to i tak będzie za mało.', 2],
+    ['Dobrze było pograć z Kubą w kosza po lekcjach.', 26, 'podlewanie'],
+    ['Jutro sprawdzian z matmy i nie mogę zasnąć.', 30],
+    ['Nie wiem, czy chcę iść na tę imprezę w sobotę.', 52],
+    ['Pani od polskiego pochwaliła moje wypracowanie.', 75, 'podlewanie'],
+    ['Czasem mam wrażenie, że wszyscy wokół wiedzą, co robią, a ja nie.', 98],
+  ];
+  const demo = () => DEMO.map(([text, h, from], i) => ({ id: `demo${i}`, at: Date.now() - h * 36e5, text, from: from || null, mood: null }));
   const store = {
     load() {
-      if (view) return [];
-      try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (_) { return []; }
+      if (view) return demo();
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (raw === null) { const d = demo(); localStorage.setItem(KEY, JSON.stringify(d)); return d; }
+        return JSON.parse(raw) || [];
+      } catch (_) { return demo(); }
     },
     save(list) {
       if (view) return;
@@ -80,6 +97,7 @@
       <p class="support-text">Możesz to tu zapisać, ale nie zostawaj z tym sam na sam.</p>
       <a class="support-call" href="tel:116111">${svg(ICON.phone)}Zadzwoń: 116 111 <small>całą dobę</small></a>
     </section>
+    ${Mod.krzywdaCard ? Mod.krzywdaCard({ id: 'vault-harm' }) : ''}
 
     <h2 class="sub-title" id="vault-list-title">Twoje myśli</h2>
     <ol class="vault-list" id="vault-list" aria-labelledby="vault-list-title"></ol>
@@ -95,7 +113,13 @@
         <button type="button" class="quiet-btn" data-act="ai">${svg(ICON.spark)}Zapytaj Asystenta</button>
         <button type="button" class="quiet-btn" data-act="del">${svg(ICON.trash)}Usuń</button>
       </div>
-      <div class="vault-confirm" hidden>
+      <!-- zgoda: myśl idzie do Asystenta tylko po potwierdzeniu, nigdy automatycznie -->
+      <div class="vault-confirm vault-ask" hidden>
+        <span>Asystent zobaczy tylko tę myśl.</span>
+        <button type="button" class="quiet-btn" data-act="keep">Nie</button>
+        <button type="button" class="btn-soft" data-act="really-ai">Przekaż</button>
+      </div>
+      <div class="vault-confirm vault-del" hidden>
         <span>Usunąć na zawsze?</span>
         <button type="button" class="quiet-btn" data-act="keep">Zostaw</button>
         <button type="button" class="btn-danger" data-act="really-del">Usuń</button>
@@ -108,7 +132,7 @@
     list.innerHTML = items.length
       ? items.map((it, i) => itemView(it, i, it.id === freshId)).join('')
       : `<li class="empty-state is-small">
-          <span class="empty-leaf">${svg(ICON.leaf)}</span>
+          <span class="empty-mascot" aria-hidden="true"><img src="img/listek.webp" alt="" width="60" height="42"></span>
           <p>Tu zamieszkają Twoje myśli.</p>
         </li>`;
   }
@@ -123,7 +147,12 @@
     promptAt = (promptAt + 1) % PROMPTS.length;
     text.placeholder = PROMPTS[promptAt];
   }, 6000);
-  text.addEventListener('input', () => { $('#vault-alert').hidden = Mod.check(text.value).verdict !== 'kryzys'; });
+  text.addEventListener('input', () => {
+    const r = Mod.check(text.value);
+    $('#vault-alert').hidden = r.verdict !== 'kryzys';
+    const harm = $('#vault-harm');      // nie ma jej, gdy przeglądarka trzyma starą wersję moderacja.js
+    if (harm) harm.hidden = !r.krzywda || r.verdict === 'kryzys';
+  });
 
   function add({ text: t, from = null, mood = null }) {
     const it = { id: `m${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, at: Date.now(), text: t, from, mood };
@@ -132,7 +161,7 @@
     render(it.id);
     return it;
   }
-  function clear() { text.value = ''; $('#vault-alert').hidden = true; }
+  function clear() { text.value = ''; $('#vault-alert').hidden = true; const harm = $('#vault-harm'); if (harm) harm.hidden = true; }
 
   form.addEventListener('submit', e => {
     e.preventDefault();
@@ -177,21 +206,25 @@
       open.setAttribute('aria-expanded', String(on));
       li.classList.toggle('is-open', on);
       li.querySelector('.vault-more').hidden = !on;
-      li.querySelector('.vault-confirm').hidden = true;
+      li.querySelectorAll('.vault-confirm').forEach(c => { c.hidden = true; });
       return;
     }
     const b = e.target.closest('[data-act]');
     if (!b) return;
     const act = b.dataset.act;
-    if (act === 'ai') {
-      // TODO: Asystent Wsparcia (P2) — wpis idzie do AI tylko po tym kliknięciu, nigdy automatycznie
-      toast('Asystent jest w przygotowaniu.');
-    } else if (act === 'del') {
+    if (act === 'ai' || act === 'del') {
       li.querySelector('.vault-more').hidden = true;
-      li.querySelector('.vault-confirm').hidden = false;
-      li.querySelector('[data-act="keep"]').focus();
+      const box = li.querySelector(act === 'ai' ? '.vault-ask' : '.vault-del');
+      box.hidden = false;
+      box.querySelector('[data-act="keep"]').focus();
+    } else if (act === 'really-ai') {
+      // TODO backend: wpis idzie do AI tylko po tej zgodzie, nigdy automatycznie
+      const it = items.find(x => x.id === li.dataset.id);
+      li.querySelector('.vault-ask').hidden = true;
+      li.querySelector('.vault-more').hidden = false;
+      if (it && window.Asystent) window.Asystent.send(li, { tekst: it.text, kiedy: when(it.at) });
     } else if (act === 'keep') {
-      li.querySelector('.vault-confirm').hidden = true;
+      li.querySelectorAll('.vault-confirm').forEach(c => { c.hidden = true; });
       li.querySelector('.vault-more').hidden = false;
     } else if (act === 'really-del') {
       items = items.filter(it => it.id !== li.dataset.id);

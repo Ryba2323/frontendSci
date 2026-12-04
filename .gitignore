@@ -10,3 +10,7 @@ desktop.ini
 # Lokalna konfiguracja Claude Code (ścieżki specyficzne dla tego komputera)
 .claude/launch.json
 .claude/settings.local.json
+
+# Strona releafapp.pl: pamięć podręczna wranglera i wygenerowany podgląd e-maili
+strona-api/.wrangler/
+strona-api/podglad/

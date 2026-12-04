@@ -13,6 +13,14 @@
  * „Podlewanie” to codzienny wpis o samopoczuciu. W aplikacji (aplikacja.html) przycisk otwiera pytania
  * (js/checkin.js, window.Checkin), a po ostatnim roślinka dostaje deszcz. Bez pytań (strona-glowna-2.html) — sama animacja.
  * Roślinka: js/home2-scene.js (window.Home2Scene). Motyw: js/theme.js (window.Theme). Arkusze: js/sheets.js (window.Sheets).
+ *
+ * window.Podlewanie — dla wersji strony głównej, które podlewają bez nakładki (js/dom-uklad.js):
+ *   entry                dzisiejszy wpis albo null
+ *   save(patch, opts)    dopisuje odpowiedzi do dzisiejszego wpisu; nowy nastrój = deszcz na roślince (opts.rain: false — bez deszczu)
+ *   open({ from, step }) otwiera pełne pytania (js/checkin.js), np. od snu, z tym, co już jest we wpisie
+ *   week                 { days, names, labels, missed } — ostatnie 7 dni (ten sam zestaw co roślinka)
+ *   MOOD_WORDS           słowny opis nastroju 1–10
+ * Każda zmiana wpisu wysyła zdarzenie `entrychange` (detail: wpis).
  */
 (function () {
   'use strict';
@@ -183,11 +191,50 @@
     $('#water-label').textContent = 'Zmień dzisiejszy wpis';
   }
 
+  const changed = () => window.dispatchEvent(new CustomEvent('entrychange', { detail: entry }));
+  // Zgoda na dane o samopoczuciu (js/zgody.js): bez niej podlewania nie zapisujemy — zamiast pytań pokazujemy prośbę
+  // o zgodę (js/konto.js). Dotyczy to osoby, która zgodę WYCOFAŁA, i osoby z kontem, która pominęła ją w rejestracji
+  // (od 13.11.2026 zgoda nie jest warunkiem konta). Wersja pokazowa bez konta podlewa jak dotąd, a konto czekające
+  // na zgodę opiekuna też (w prototypie; w bazie zapis ruszy dopiero po zgodzie opiekuna).
+  function consentBlocks() {
+    const Z = window.Zgody;
+    if (!Z || Z.has('health_data')) return false;
+    const st = Z.state('health_data');
+    if (!st.withdrawn && (st.row || !saved)) return false;
+    if (window.Konto) window.Konto.open('zgoda');
+    return true;
+  }
+  function openCheckin(from, step) {
+    if (consentBlocks()) return;
+    window.Checkin.open({ from, entry, step, onDone(e) { entry = e; pour(e); changed(); } });
+  }
+  // wycofanie zgody usuwa dzisiejszy wpis (w bazie: wszystkie podlewania); roślinka zostaje
+  window.addEventListener('consentchange', e => {
+    if (e.detail.kind !== 'health_data' || e.detail.active || !entry) return;
+    entry = null;
+    changed();
+  });
+  window.Podlewanie = {
+    get entry() { return entry; },
+    save(patch, opts = {}) {
+      if (consentBlocks()) return entry;
+      const blank = window.Checkin ? window.Checkin.DATA.blank() : { mood: null, areas: {}, acts: {}, note: '' };
+      const moodChanged = 'mood' in patch && patch.mood !== (entry && entry.mood);
+      entry = Object.assign(blank, entry, patch, { areas: Object.assign({}, entry && entry.areas, patch.areas), acts: Object.assign({}, entry && entry.acts, patch.acts) });
+      // pusta wartość w łatce cofa znacznik (np. drugie stuknięcie w „Ruch” na Domu)
+      ['areas', 'acts'].forEach(k => Object.keys(entry[k]).forEach(c => { if (entry[k][c] == null) delete entry[k][c]; }));
+      if (moodChanged && opts.rain !== false) pour(entry);
+      else if (watered) showWatered(entry);
+      changed();
+      return entry;
+    },
+    open({ from, step } = {}) { if (window.Checkin) openCheckin(from || waterBtn, step); },
+    week: { days, names, labels, missed },
+    MOOD_WORDS,
+  };
+
   waterBtn.addEventListener('click', () => {
-    if (window.Checkin) {
-      window.Checkin.open({ from: waterBtn, entry, onDone(e) { entry = e; pour(e); } });
-      return;
-    }
+    if (window.Checkin) { openCheckin(waterBtn); return; }
     // bez pytań (strona-glowna-2.html): sama animacja
     pour(null);
     clearTimeout(toastTimer);

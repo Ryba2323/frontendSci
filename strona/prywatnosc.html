@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pl" data-tryb="jasny">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prywatność zapisów na testy · ReLeaf</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/favicon-64.png">
+<link rel="stylesheet" href="css/strona.css">
+<style>
+  /* Strona prawna: spokojne dzienne niebo bez sceny. WERSJA ROBOCZA 0.4 — całość musi sprawdzić prawnik, zanim formularz zacznie zbierać prawdziwe adresy. */
+  body { background: linear-gradient(var(--dzien-1), var(--dzien-2) 520px) fixed; }
+  main { padding: 0 var(--brzeg) var(--sp-16); margin: 0 auto; max-width: 720px; box-sizing: content-box; }
+  .prawo-gora { display: flex; align-items: center; justify-content: space-between; padding: var(--sp-4) 0; }
+  .prawo-gora .znak { position: static; }
+  h1 { font-size: clamp(2rem, 7.4vw, 2.9rem); margin-top: var(--sp-8); }
+  .wersja { margin-top: var(--sp-3); color: var(--text); }
+  .karta { margin-top: var(--sp-6); }
+  .karta h2 { font-size: 1.5rem; }
+  .karta > * + * { margin-top: var(--sp-3); }
+  .karta ul { list-style: disc; padding-left: 1.2em; }
+  .karta li + li { margin-top: var(--sp-2); }
+  mark.todo { background: var(--pole-warm); color: var(--text); padding: 1px 6px; border-radius: 6px; font-weight: 600; }
+</style>
+</head>
+<body>
+<button type="button" class="sos" data-sos aria-haspopup="dialog">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.400-7-10a4 4 0 0 1 7-2.600A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg>
+  SOS
+</button>
+
+<main>
+  <div class="prawo-gora"><a class="znak" href="index.html" aria-label="ReLeaf, strona główna"><span class="znak-slowo" aria-hidden="true"><span>Re</span><span class="zs-leaf">Leaf<svg viewBox="0 0 60 8" preserveAspectRatio="none"><path d="M2 5.5C18 2.2 38 1.6 58 3.4"/></svg></span></span></a></div>
+
+  <h1>Prywatność zapisów na testy</h1>
+  <p class="wersja">Wersja robocza 0.4 z 14 listopada 2026. Dotyczy tylko formularza zapisów na tej stronie, a nie samej aplikacji.</p>
+
+  <div class="karta lisc-rog">
+    <h2>W skrócie</h2>
+    <ul>
+      <li>Zbieramy trzy rzeczy: przedział wieku, adres e-mail i rodzaj telefonu.</li>
+      <li>Nie pytamy o imię, nazwisko, szkołę ani o samopoczucie. Formularz nie zbiera żadnych danych o zdrowiu.</li>
+      <li>Jeśli masz mniej niż 13 lat albo 20 lub więcej, nie zbieramy niczego.</li>
+      <li>Jeśli masz 13–15 lat, zbieramy tylko adres Twojego rodzica albo opiekuna. Twojego nie.</li>
+      <li>Adresu używamy wyłącznie do kontaktu w sprawie zamkniętych testów. Bez reklam i bez przekazywania dalej.</li>
+      <li>Z listy możesz się wypisać w każdej chwili, a wtedy usuwamy Twój wpis.</li>
+    </ul>
+  </div>
+
+  <div class="karta">
+    <h2>Kto odpowiada za dane</h2>
+    <p>Administratorem danych jest Marcel Rybicki. ReLeaf to projekt uczniowski prowadzony przez osobę prywatną, a nie firmę. W sprawach danych napisz na <a href="mailto:kontakt@releafapp.pl">kontakt@releafapp.pl</a>.</p>
+  </div>
+
+  <div class="karta">
+    <h2>Po co i na jakiej podstawie</h2>
+    <p>Dane przetwarzamy po to, żeby zaprosić Cię do zamkniętych testów aplikacji i wysłać właściwą wersję na Twój telefon.</p>
+    <ul>
+      <li><strong>Twój własny adres (16 lat i więcej).</strong> Podstawą jest Twoja zgoda (art. 6 ust. 1 lit. a RODO), którą zaznaczasz w formularzu i potwierdzasz linkiem z e-maila.</li>
+      <li><strong>Adres rodzica albo opiekuna (13–15 lat).</strong> W Polsce samodzielnie zgodzić się na takie przetwarzanie może osoba, która skończyła 16 lat (art. 8 RODO), dlatego zgodę wyraża opiekun. Jego adres dostajemy od dziecka i używamy go do wysłania jednej prośby o zgodę. Podstawą jest nasz prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO): bez tej wiadomości nie da się zapytać opiekuna o zgodę. Gdy opiekun potwierdzi linkiem, dalszą podstawą jest jego zgoda.</li>
+      <li><strong>Ochrona formularza.</strong> Żeby nikt nie zalał formularza zapisami, przez dobę trzymamy skrót adresu IP, z którego przyszedł zapis. Samego adresu IP nie zapisujemy. Podstawą jest nasz prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO): bezpieczeństwo formularza.</li>
+    </ul>
+    <p>Osoby w wieku 16–17 lat zapisują się same, ale przed samymi testami poprosimy o zgodę ich rodzica albo opiekuna.</p>
+    <p>Zapis liczy się dopiero po kliknięciu linku z e-maila, który wysyłamy na podany adres. Zapisujemy też, kiedy i na którą wersję zgody ktoś się zgodził.</p>
+    <p>Jeśli nikt nie potwierdzi zapisu w ciągu 14 dni, usuwamy go razem z adresem. Dotyczy to także adresu opiekuna.</p>
+    <p>Nie podejmujemy na podstawie tych danych żadnych decyzji automatycznie i nie tworzymy profili.</p>
+  </div>
+
+  <div class="karta">
+    <h2>Jak długo</h2>
+    <p>Do końca zamkniętych testów, nie dłużej niż 12 miesięcy od zapisu, albo do chwili cofnięcia zgody, jeśli nastąpi wcześniej.</p>
+  </div>
+
+  <div class="karta">
+    <h2>Kto jeszcze ma dostęp</h2>
+    <p>Dostęp do listy ma tylko administrator. Reszta zespołu jej nie widzi. Nikomu jej nie sprzedajemy ani nie przekazujemy.</p>
+    <p>Korzystamy z dwóch dostawców, którzy przetwarzają dane w naszym imieniu:</p>
+    <ul>
+      <li><strong>Cloudflare</strong> obsługuje tę stronę i przechowuje listę w bazie danych ustawionej na Unię Europejską. Cloudflare to firma ze Stanów Zjednoczonych, więc część danych technicznych (np. adres IP przy otwarciu strony) może trafić poza Europejski Obszar Gospodarczy. Podstawą takiego przekazania są program EU–U.S. Data Privacy Framework i standardowe klauzule umowne z umowy powierzenia Cloudflare.</li>
+      <li><strong>Resend</strong> (resend.com) wysyła e-mail z linkiem potwierdzającym. Resend to firma ze Stanów Zjednoczonych i tam przechowuje dane, więc adres e-mail i treść tej wiadomości trafiają poza Europejski Obszar Gospodarczy. Podstawą przekazania są standardowe klauzule umowne z umowy powierzenia Resend oraz program EU–U.S. Data Privacy Framework. W wiadomości nie ma obrazków ani śledzenia otwarć.</li>
+    </ul>
+    <p>Ta strona nie używa plików cookie, statystyk odwiedzin ani reklam.</p>
+  </div>
+
+  <div class="karta">
+    <h2>Twoje prawa</h2>
+    <p>Możesz cofnąć zgodę, zapytać, jakie dane o Tobie mamy, dostać ich kopię, poprosić o ich poprawienie, usunięcie albo ograniczenie przetwarzania. Wystarczy wiadomość na adres podany wyżej albo link „usuń” z naszego e-maila. Cofnięcie zgody nie wpływa na to, co działo się przed nim.</p>
+    <p>Tam, gdzie podstawą jest nasz prawnie uzasadniony interes (adres opiekuna przed potwierdzeniem, ochrona formularza), możesz wnieść sprzeciw.</p>
+    <p>Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (uodo.gov.pl).</p>
+    <p>Podanie danych jest dobrowolne. Bez adresu e-mail nie możemy jednak nikogo zaprosić do testów.</p>
+  </div>
+
+  <p class="dopisek"><a href="index.html#zapisy">Wróć do zapisów</a></p>
+</main>
+
+<dialog class="sos-okno" id="sos" aria-labelledby="sos-tytul">
+  <h2 id="sos-tytul">Potrzebujesz wsparcia teraz?</h2>
+  <p>Rozmowa naprawdę może pomóc. Oba numery są bezpłatne.</p>
+  <a class="sos-wiersz glowny" href="tel:116111"><b>116 111</b><span>Telefon zaufania dla dzieci i młodzieży, całą dobę</span></a>
+  <a class="sos-wiersz" href="tel:112"><b>112</b><span>Numer alarmowy, gdy zagrożone jest życie</span></a>
+  <button type="button" class="btn btn-cichy btn-szeroki" data-sos-zamknij>Zamknij</button>
+</dialog>
+<script>
+  /* tylko okno SOS; reszta skryptu strony głównej nie jest tu potrzebna */
+  (function () {
+    var okno = document.getElementById('sos');
+    document.querySelector('[data-sos]').addEventListener('click', function () { okno.showModal(); });
+    okno.querySelector('[data-sos-zamknij]').addEventListener('click', function () { okno.close(); });
+    okno.addEventListener('click', function (e) { if (e.target === okno) okno.close(); });
+  })();
+</script>
+</body>
+</html>

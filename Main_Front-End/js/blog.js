@@ -132,7 +132,7 @@
         <ol class="comments">${p.comments.map(commentView).join('') || '<li class="comments-empty">Nikt jeszcze nie odpisał.</li>'}</ol>
         <form class="comment-form" novalidate>
           <input type="text" maxlength="400" placeholder="Napisz coś życzliwego…" aria-label="Twój komentarz">
-          <button type="submit" class="icon-btn is-primary" aria-label="Wyślij komentarz">${svg(ICON.send)}</button>
+          <button type="submit" class="icon-btn is-soft" aria-label="Wyślij komentarz">${svg(ICON.send)}</button>
         </form>
         <div class="comment-msg" aria-live="polite"></div>
         <button type="button" class="quiet-btn post-report" data-act="report">${svg(ICON.flag)}<span>Zgłoś wpis</span></button>
@@ -302,10 +302,13 @@
     obrazliwe: 'Niektóre słowa nie przejdą moderacji.',
     dane: 'Usuń numer, maila albo nick — blog jest anonimowy.',
     kryzys: 'Widzimy, że może być Ci bardzo ciężko. Pomoc jest pod SOS.',
+    // słowa o krzywdzie nie blokują wpisu (decyzja o publikacji takich wpisów należy do zespołu), ale mówimy, gdzie jest pomoc
+    krzywda: 'Jeśli ktoś Cię krzywdzi, to nigdy nie jest Twoja wina. 116 111 działa całą dobę, pomoc jest pod SOS.',
   };
   function liveCheck() {
     const t = `${head.value}\n${body.value}`.trim();
-    const kind = t.length < 3 ? 'idle' : Mod.check(t).verdict;
+    const r = t.length < 3 ? null : Mod.check(t);
+    const kind = !r ? 'idle' : r.verdict === 'ok' && r.krzywda ? 'krzywda' : r.verdict;
     live.dataset.kind = kind;
     live.querySelector('span').textContent = LIVE[kind];
   }

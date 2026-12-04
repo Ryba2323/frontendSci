@@ -1,0 +1,98 @@
+/* Przewijamy dokument, żeby scena, gesty i pamięć pozycji zakładek nadal działały. */
+@media (min-width: 1024px) and (min-height: 360px) {
+  .has-releaf-scrollbar { scrollbar-width: none; }
+  .has-releaf-scrollbar::-webkit-scrollbar { display: none; }
+
+  /* Pasek sięga pod przyciski. Wspólny margines zostawia im miejsce obok niego. */
+  :root[data-uklad="d"] { --tafla-in-x: var(--sp-2); }
+  :root[data-uklad="d"] body:not(.as-open) { --gutter: calc(2 * var(--sp-16)); }
+  :root.has-releaf-scrollbar body { --as-inset: calc(44px + 2 * var(--sp-2)); }
+  :root[data-uklad="d"] body :is(.as-fab, .fab) { right: calc(var(--sp-16) - var(--sp-1)); }
+}
+
+.releaf-scrollbar {
+  --rl-primary: var(--primary);
+  --rl-accent: light-dark(var(--rl-primary), color-mix(in srgb, var(--rl-primary) 55%, white));
+  --rl-sheet: var(--sheet);
+  --rl-track: color-mix(in srgb, var(--rl-accent) 19%, transparent);
+  --handle-h: 72px;
+  --leaf-light: color-mix(in srgb, var(--rl-accent) 45%, #e3f5ed);
+  --leaf-mid: color-mix(in srgb, var(--rl-accent) 76%, #b0e2db);
+  --leaf-deep: color-mix(in srgb, var(--rl-primary) 88%, #244b46);
+  --leaf-edge: color-mix(in srgb, var(--leaf-deep) 62%, #101923);
+  --vein: color-mix(in srgb, var(--leaf-light) 80%, white);
+  position: fixed;
+  z-index: 5;
+  top: var(--sp-8);
+  right: var(--sp-2);
+  bottom: var(--sp-6);
+  width: 44px;
+}
+@media (max-width: 1199px) {
+  /* Na wąskim komputerze dolne zakładki sięgają do prowadnicy. */
+  .releaf-scrollbar { bottom: calc(var(--sp-16) + var(--sp-6)); }
+}
+.releaf-scrollbar .rl-guide { position: absolute; inset: 0 auto 0 21px; }
+.releaf-scrollbar .rl-handle {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 32px;
+  height: var(--handle-h);
+  pointer-events: none;
+}
+.releaf-scrollbar .rl-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  opacity: 0;
+  cursor: grab;
+  touch-action: none;
+}
+.releaf-scrollbar .rl-range:active { cursor: grabbing; }
+.releaf-scrollbar:not(.is-pointer-focused):has(.rl-range:focus-visible) { outline: 2px solid var(--rl-accent); outline-offset: -3px; border-radius: 12px; }
+body:is(.ci-open, .sheet-open, .plant-full, .pk-writing) .releaf-scrollbar { visibility: hidden; }
+
+/* Prowadnica: cienka łodyżka, prawie niewidoczna, wyraźniejsza tylko przy ruchu. */
+.releaf-scrollbar .rl-guide {
+  width: 2px;
+  left: 21px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, transparent, var(--rl-track) 10%, var(--rl-track) 90%, transparent);
+  opacity: .55;
+  transition: opacity var(--dur-base) ease;
+}
+.releaf-scrollbar:hover .rl-guide,
+.releaf-scrollbar.is-moving .rl-guide { opacity: 1; }
+
+/* Uchwyt: liść z SVG (gładkie krzywe), jeden miękki cień zamiast obrysów. */
+.releaf-scrollbar .rl-handle {
+  transform: translateX(-50%);
+  transform-origin: 50% 56px;
+  will-change: transform;
+}
+.releaf-scrollbar .rl-leaf {
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 2px 4px color-mix(in srgb, var(--leaf-edge) 28%, transparent));
+  transition: transform var(--dur-base) var(--spring-soft, ease);
+}
+.releaf-scrollbar .rl-veins {
+  fill: none;
+  stroke: var(--vein);
+  stroke-width: 1;
+  stroke-linecap: round;
+  opacity: .6;
+}
+.releaf-scrollbar:hover .rl-leaf,
+.releaf-scrollbar.is-moving .rl-leaf { transform: scale(1.06); }
+.releaf-scrollbar:has(.rl-range:active) .rl-leaf { transform: scale(.96); }
+
+@media (prefers-reduced-motion: reduce) {
+  .releaf-scrollbar .rl-leaf, .releaf-scrollbar .rl-guide { transition: none; }
+}
+.is-static .releaf-scrollbar :is(.rl-leaf, .rl-guide) { transition: none; }

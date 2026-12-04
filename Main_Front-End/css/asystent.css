@@ -1,0 +1,181 @@
+/*
+ * Asystent Wsparcia (js/asystent.js): przycisk-kiełek, ekran rozmowy, liść lecący ze Skrytki.
+ * Ładowany PO app.css — korzysta z jego klas (ci-back, sos, chip, icon-btn, ci-alert, support-call).
+ * Kolory tylko z tokenów. Warstwy: rozmowa 26 (nad podlewaniem 25, pod arkuszami 30 — SOS otwiera się nad nią), liść 45.
+ */
+
+/* ---------- Przycisk: jasny dymek czatu z obwódką w kolorze motywu (pełnym kolorem świeci tylko najważniejszy przycisk ekranu), w nim kiełek (na każdej zakładce; na Blogu nad „Napisz”) ---------- */
+.as-fab {
+  position: fixed; z-index: 19; right: 16px; bottom: calc(84px + env(safe-area-inset-bottom));
+  width: 56px; height: 56px; display: grid; place-items: center; padding: 0;
+  border: 0; border-radius: 50%; background: none;
+  cursor: pointer; animation: fade-in var(--dur-slow) ease .4s both; transition: transform var(--dur-fast) var(--ease-spring);
+}
+body.ci-open .as-fab, body.as-open .as-fab, body.plant-full .as-fab, body.sheet-open .as-fab { display: none; }
+body[data-tab="blog"] .as-fab { bottom: calc(146px + env(safe-area-inset-bottom)); }
+.as-bubble {
+  position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;
+  filter: drop-shadow(0 6px 10px rgba(20, 32, 38, .16));
+}
+/* postać z logo wygląda zza górnej krawędzi dymka — łapki opiera na krawędzi, jak w logo */
+.as-mascot { display: block; width: 100%; height: auto; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.as-fab-peek { position: absolute; left: 50%; top: -22px; width: 46px; margin-left: -22px; transform-origin: 48% 82%; animation: as-peek 6s ease-in-out 1.4s infinite; }
+@keyframes as-peek { 0%, 70%, 100% { transform: none; } 78% { transform: rotate(-3deg); } 86% { transform: rotate(2deg); } }
+.as-fab:hover .as-fab-peek { animation: as-lean 1.2s ease-in-out infinite; }
+@keyframes as-lean { 50% { transform: scaleY(1.04) rotate(-2deg); } }
+.as-fab:active { transform: scale(.92); }
+.as-fab:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+.as-fab.is-catch { animation: as-catch var(--dur-slow) var(--ease-spring); }
+@media (min-width: 700px) and (max-width: 1023px) {
+  .as-fab { right: 24px; bottom: calc(104px + env(safe-area-inset-bottom)); }
+  body[data-tab="blog"] .as-fab { bottom: calc(158px + env(safe-area-inset-bottom)); }
+}
+/* komputer: kiełek w prawym dolnym rogu ekranu, nad paskiem zakładek; treść ma po prawej pas (--gutter), żeby go nie zasłaniać */
+@media (min-width: 1024px) {
+  .as-fab { right: 28px; bottom: 100px; }
+  body[data-tab="blog"] .as-fab { bottom: 164px; }
+  /* „Napisz” na Blogu: okrągły, w tym samym prawym pasie co kiełek (podpis zostaje dla czytników ekranu) */
+  body .fab { right: 28px; bottom: 100px; width: 56px; height: 56px; padding: 0; justify-content: center; gap: 0; border-radius: 50%; font-size: 0; }
+  body .fab svg { width: 22px; height: 22px; }
+}
+
+/* ---------- Matowa tafla: rozmowa wyrasta kołem z miejsca otwarcia ---------- */
+.as {
+  --as-film: color-mix(in srgb, var(--sheet) 94%, var(--primary));
+  --as-glass: color-mix(in srgb, var(--as-film) 90%, transparent);
+  --as-bar: color-mix(in srgb, var(--sheet) 86%, transparent);
+  position: fixed; inset: 0; z-index: 26; display: flex; flex-direction: column;
+  background: var(--as-film); overflow: hidden;
+  clip-path: circle(0 at var(--ox, 50%) var(--oy, 50%));
+  transition: clip-path var(--dur-slow) var(--ease-in-out);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .as {
+    background: var(--as-glass);
+    -webkit-backdrop-filter: blur(26px) saturate(1.2);
+    backdrop-filter: blur(26px) saturate(1.2);
+  }
+}
+.as.is-open { clip-path: circle(150vmax at var(--ox, 50%) var(--oy, 50%)); }
+body.as-open { overflow: hidden; }
+@media (max-width: 1023px) { body.as-open .tabbar { transform: translateY(120%); } }
+/* tablet: pasek pływa na środku (translateX(-50%)) — chowa się w dół bez odskakiwania w bok */
+@media (min-width: 700px) and (max-width: 1023px) { body.as-open .tabbar { transform: translate(-50%, 160%); } }
+/* „Napisz” na Blogu chowa się razem z przyciskiem Asystenta, gdy rozmowa jest otwarta (na komputerze był pod okienkiem) */
+body.as-open .fab { display: none; }
+
+.as-top {
+  display: flex; align-items: center; gap: var(--sp-3);
+  padding: calc(env(safe-area-inset-top) + var(--sp-3)) var(--sp-4) var(--sp-3);
+  background: var(--as-bar); border-bottom: 1px solid var(--line);
+}
+.as-who { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--sp-3); }
+.as-who b { display: block; font-size: 1rem; font-weight: 800; }
+.as-who small { display: block; font-size: .74rem; color: var(--text-muted); }
+
+/* Awatar: kiełek w kółku; „oddycha”, gdy Asystent pisze */
+.as-ava { flex: none; width: 44px; height: 44px; display: grid; place-items: end center; overflow: hidden; border-radius: 50%; background: rgba(var(--mint-rgb), .7); box-shadow: inset 0 0 0 1.5px rgba(var(--primary-rgb), .25); }
+.as-ava .as-mascot { width: 54px; margin-bottom: -3px; transform-origin: 50% 100%; }
+/* pisze → postać lekko się kołysze */
+.as.is-typing .as-ava .as-mascot { animation: as-bob 1.2s ease-in-out infinite; }
+@keyframes as-bob { 50% { transform: translateY(-2px) scaleY(1.04) rotate(-2deg); } }
+.as-ava.is-catch { animation: as-catch var(--dur-slow) var(--ease-spring) .35s; }
+@keyframes as-catch { 40% { transform: scale(1.18); box-shadow: 0 0 0 8px rgba(var(--primary-rgb), .18); } }
+
+.as-log { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: var(--sp-1) var(--sp-4) var(--sp-4); display: flex; flex-direction: column; gap: var(--sp-3); }
+.as-note { margin: var(--sp-4) auto var(--sp-1); max-width: 300px; text-align: center; font-size: .74rem; line-height: 1.5; color: var(--text-muted); }
+.as-msg { max-width: 82%; padding: var(--sp-3) var(--sp-4); border-radius: 20px; font-size: .94rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; animation: soft-in var(--dur-slow) var(--ease-out) both; }
+/* Asystent: wiersz z kiełkiem po lewej, dymek pełny (bez obramowania, z cieniem) — inny niż propozycje pod nim */
+.as-row { align-self: flex-start; display: flex; align-items: flex-end; gap: var(--sp-2); max-width: 90%; }
+.as-row > .as-msg { max-width: none; }
+.as-mini { flex: none; width: 30px; height: 30px; display: grid; place-items: end center; overflow: hidden; border-radius: 50%; background: rgba(var(--mint-rgb), .7); box-shadow: inset 0 0 0 1.5px rgba(var(--primary-rgb), .2); animation: soft-in var(--dur-slow) var(--ease-out) both; }
+.as-mini .as-mascot { width: 36px; margin-bottom: -2px; transform-origin: 50% 100%; }
+.as-row:has(.as-dots) .as-mini .as-mascot { animation: as-bob 1.2s ease-in-out infinite; }
+/* powitanie: postać podskakuje nad pierwszą wiadomością */
+.as-hello { align-self: center; width: 96px; margin: var(--sp-3) 0 -4px; }
+.as-hop { display: block; width: 100%; height: auto; pointer-events: none; user-select: none; animation: as-hop var(--dur-slow) var(--ease-out) .25s both; }
+@keyframes as-hop { 0% { opacity: 0; transform: translateY(26px) scale(.85); } 45% { opacity: 1; transform: translateY(-8px) scale(1.03); } 70% { transform: translateY(2px) scale(.99); } 100% { transform: none; } }
+.as-msg.is-bot { background: var(--surface); border-bottom-left-radius: 6px; box-shadow: 0 0 0 1px var(--line); }
+/* Dymki mają pełne tło. Odcień odpowiedzi użytkownika pochodzi z motywu. */
+.as-msg.is-me { align-self: flex-end; background: color-mix(in srgb, var(--surface) 86%, var(--primary)); border-bottom-right-radius: 6px; }
+.as-quote { align-self: flex-end; max-width: 82%; padding: var(--sp-3) var(--sp-4) var(--sp-3); border-radius: 20px 20px 6px 20px; background: var(--surface); border: 1px solid var(--line); animation: as-quote-in var(--dur-slow) var(--ease-spring) both; }
+@keyframes as-quote-in { from { opacity: 0; transform: translate(30px, 60px) scale(.4) rotate(8deg); } }
+.as-quote span { display: flex; align-items: center; gap: var(--sp-1); font-size: .72rem; font-weight: 700; color: var(--text-muted); }
+.as-quote span svg { width: 14px; height: 14px; color: var(--plant-leaf-1); }
+/* cytat ze Skrytki: szeryfowa, jak myśli w Skrytce */
+.as-quote p { margin: var(--sp-1) 0 0; font-family: var(--font-serif); font-size: 1rem; line-height: 1.55; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
+.as-dots { display: flex; gap: var(--sp-1); padding: var(--sp-4) var(--sp-4); border-radius: 20px 20px 20px 6px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+.as-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--primary); opacity: .35; animation: as-dot 1.2s ease-in-out infinite; }
+.as-dots i:nth-child(2) { animation-delay: .15s; }
+.as-dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes as-dot { 30% { opacity: 1; transform: translateY(-3px); } }
+/* Propozycje odpowiedzi: po stronie użytkownika, z obrysem w kolorze motywu. */
+.as-quick { align-self: flex-end; max-width: 92%; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--sp-2); animation: soft-in var(--dur-slow) var(--ease-out) .2s both; }
+.as-quick .chip { height: 36px; padding: 0 var(--sp-4); background: var(--surface); border-color: rgba(var(--primary-rgb), .5); color: var(--primary-dark); font-weight: 600; }
+.as-quick .chip:hover { background: color-mix(in srgb, var(--surface) 88%, var(--primary)); border-color: var(--primary); }
+.as-crisis { display: grid; gap: var(--sp-2); animation: soft-in var(--dur-slow) var(--ease-out) both; }
+.as-crisis .support-call { display: flex; }
+
+.as-compose { display: flex; align-items: flex-end; gap: var(--sp-2); padding: var(--sp-3) var(--sp-3) calc(var(--sp-3) + env(safe-area-inset-bottom)); background: var(--as-bar); border-top: 1px solid var(--line); }
+.as-compose textarea {
+  flex: 1; min-width: 0; min-height: 46px; max-height: 120px; padding: var(--sp-3) var(--sp-4); resize: none;
+  border: 1.5px solid var(--line); border-radius: 23px; background: var(--surface);
+  font: inherit; font-size: .95rem; line-height: 1.4; color: var(--text);
+}
+.as-compose textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px var(--ring); }
+.as-compose .icon-btn { flex: none; width: 46px; height: 46px; border-radius: 50%; }
+
+/* ---------- Liść lecący ze Skrytki ---------- */
+.as-leaf { position: fixed; z-index: 45; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px; pointer-events: none; color: var(--plant-leaf-1); }
+.as-leaf svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 6px 8px rgba(var(--primary-rgb), .35)); }
+/* liść „pęka” w falę, z której wyrasta ekran rozmowy */
+.as-leaf::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--plant-leaf-1); opacity: 0; }
+.as-leaf.is-burst svg { animation: as-leaf-out var(--dur-base) ease-in forwards; }
+.as-leaf.is-burst::after { animation: as-ring var(--dur-slow) var(--ease-out) forwards; }
+@keyframes as-leaf-out { to { opacity: 0; transform: scale(.3); } }
+@keyframes as-ring { from { opacity: .9; transform: scale(.4); } to { opacity: 0; transform: scale(4); } }
+.vault-item.is-folding { transition: transform var(--dur-base) var(--ease-in-out), opacity var(--dur-base), border-radius var(--dur-base); transform: scale(.25) rotate(-8deg); opacity: 0; border-radius: 50% 0 50% 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .as, .vault-item.is-folding { transition: none; }
+  .as-msg, .as-quote, .as-quick, .as-crisis, .as-dots i, .as-fab, .as-mini, .as-fab-peek, .as-mascot, .as-hop { animation: none !important; }
+}
+
+/* Komputer: rozmowa to panel po prawej, a cała strona (roślinka, treść, pasek zakładek) rozsuwa się w lewo,
+   żeby nic nie było pod panelem. --as-w to szerokość panelu, --page-w to to, co zostaje dla strony. */
+@media (min-width: 1024px) {
+  :root { --as-w: clamp(380px, 32vw, 460px); --page-w: 100vw; --gutter: 112px; }
+  body.as-open { --page-w: calc(100vw - var(--as-w) - var(--as-inset, var(--sp-4))); --gutter: 48px; overflow: auto; }
+  /* Pływające okienko korzysta z tej samej tafli co karty na planecie. */
+  .as {
+    --as-glass: var(--tafla);
+    top: 16px; right: var(--as-inset, var(--sp-4)); bottom: 16px; left: auto; width: var(--as-w);
+    border: 1px solid var(--tafla-brzeg); border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-float);
+  }
+  .as-top { padding-top: var(--sp-3); }
+  .as-compose { padding-bottom: var(--sp-3); }
+  body.as-open .tabbar { transform: translateX(-50%); }
+  /* przy otwartym panelu pasek jest węższy: podpis tylko przy bieżącej zakładce, reszta to ikony */
+  body.as-open .tab:not([aria-current="page"]) { gap: 0; padding: 0 var(--sp-1); font-size: 0; }
+  .stage { width: calc(var(--page-w) / 2); }
+  .content { margin-left: calc(var(--page-w) / 2); margin-right: calc(100vw - var(--page-w)); padding-right: var(--gutter); }
+  .app-top { right: calc(100vw - var(--page-w) / 2); }
+  /* środek karty: przesunięty o połowę różnicy między lewym (48px) a prawym marginesem */
+  .tabbar, .toast, body[data-tab="blog"] .toast { left: calc(var(--page-w) * .75 + (48px - var(--gutter)) / 2); }
+  .ci-overlay { left: calc(var(--page-w) / 2); right: calc(100vw - var(--page-w)); }
+  /* wszystko (też scena z roślinką) przesuwa się razem, w tym samym tempie co otwieranie panelu */
+  .stage, .content, .tabbar, .toast, .app-top { transition: width var(--dur-slow) var(--ease-in-out), padding var(--dur-slow) var(--ease-in-out), margin var(--dur-slow) var(--ease-in-out), left var(--dur-slow) var(--ease-in-out), right var(--dur-slow) var(--ease-in-out), transform var(--dur-base) var(--ease-out); }
+}
+/* wąski komputer z otwartym okienkiem: same ikony, także przy bieżącej zakładce */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  body.as-open .tab { gap: 0; padding: 0 var(--sp-1); font-size: 0; }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .stage, .content, .tabbar, .toast, .app-top { transition: none; }
+}
+
+/* Skrót „Porozmawiaj z Asystentem” na Dom: szeroki, ikona obok tekstu */
+.shortcut.is-wide { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; column-gap: var(--sp-3); align-items: center; }
+.shortcut.is-wide .insight-ico { grid-row: span 2; }
+.shortcut.is-wide b { margin-top: 0; }
