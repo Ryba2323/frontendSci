@@ -161,6 +161,15 @@ The full list with the reasons is in `notes/rada-uwagi.md` ("Stan po 13.11.2026"
   - a reporter can read the status of their own reports.
 - **Still open** (decisions for the team or a lawyer, not code): who the data controller is, DPIA, how the guardian is verified, retention for inactive accounts, who handles appeals, the Skrytka key, document fingerprints (`body_sha256`) at version 1.0, the server-side `export-data`. The questions the test of 20.11 has to answer: the "Co dziś miało znaczenie?" screen, "O której do łóżka?", the length of Tracker.
 
+## Tutorial "Pierwszy dzień" (21.12.2026, branch `samouczek-propozycja`, variant A; a proposal to confirm with the team)
+
+`js/samouczek.js`, `css/samouczek.css`; only in the "Ścieżka" look. Rules: one sentence per step, one hint per screen, "Pomiń" always visible, SOS never covered, no badges or counters, real text, no motion with `prefers-reduced-motion`.
+
+- Starts after registration (`sci.samouczek` = `nowy`). The first real watering is the tutorial: after the rain one warm card ("Pokaż" / "Nie teraz"), then one sentence about SOS, then at the first visit to each tab its place grows out of the ground with one sentence and one action. Any tap hides a hint and it never returns. "Nie teraz" and "Pomiń" turn all hints off. **At mood 1–3 the card is not shown** (only support then); it waits for the next watering.
+- "Jak działa ReLeaf?" at the end of Dom starts the hints again.
+- Scene API: `Home2Scene.hint(on)`, `placeTop()`. Preview without saving: `?samouczek=a`, then water the plant.
+- Test: `node narzedzia/sprawdz-samouczek.js [screenshots folder]`. Not tested on a real phone or with teenagers.
+
 ## Proposal E: "Pokoje" (8.11.2026, preview `?uklad=e`, `css/pokoje.css`, `js/pokoje.js`)
 
 Answers Tymek's feedback that everything in the app blends into one and it's hard to "collect your thoughts". It is layout D plus clear boundaries between tabs; D stays the default until the team compares them. Scope: `<html data-uklad="d" data-pokoje>` (set by the inline script in `aplikacja.html`; `js/dom-uklad.js` builds Dom exactly like D). Logic is only rearranged, never duplicated: `js/pokoje.js` moves existing elements and adds new entry points.

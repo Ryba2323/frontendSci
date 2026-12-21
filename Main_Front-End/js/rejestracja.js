@@ -476,6 +476,7 @@
       // Tymczasowo, do czasu backendu: profil zostaje w przeglądarce, żeby logowanie mogło przywitać po imieniu.
       // TODO backend: supabase.auth.verifyOtp + zapis profilu; poniżej 16 lat wysyłka prośby do opiekuna
       account.save(data);
+      try { localStorage.setItem('sci.samouczek', 'nowy'); } catch (_) { /* tryb prywatny */ }   // js/samouczek.js: pierwszy dzień
       fillDone();
     }
     goTo(n + 1);

@@ -256,6 +256,8 @@
   const contentEl = document.getElementById('content');
   const sc = { pageW: 0, dockX: -1, hero: 1, side: 0, skyRot: 0, col: 48, hmax: 44, lift: 9, hz: 120, gy: 0, tabH: 74, dockH: 150, h: [0, 0, 0, 0, 0, 0, 0], init: false, dockHero: -1 };
   let SC = null, scCss = '';
+  // Samouczek (js/samouczek.js): przy pierwszej wizycie miejsce zakładki wyrasta z ziemi i jest większe, dopóki trwa podpowiedź
+  const hint = { on: false, k: 0, t: 1 };
   // Ścieżka: ciemne niebo = ciemna aplikacja (js/theme.js), więc „noc” to po prostu tryb ciemny
   const nightSky = () => (sciezka ? darkMode() : darkMode() || DAYPART === 'night');
   // Ścieżka: pora nieba. Tryb ciemny w dzień daje noc, tryb „Dzienny” wieczorem daje dzień — tekst zawsze leży na pasującym niebie.
@@ -911,6 +913,8 @@
     const snap = reduceMotion || !sc.init;
     sc.hero = snap ? heroT : approach(sc.hero, heroT, 13, dt);
     sc.side = snap ? (home ? 0 : 1) : approach(sc.side, home ? 0 : 1, 4.5, dt);
+    hint.k = reduceMotion ? +hint.on : approach(hint.k, +hint.on, 4, dt);
+    hint.t = reduceMotion ? 1 : Math.min(1, hint.t + dt / 1.1);
     const rotT = SLOT[curTab] * .9 + sy / 700;
     sc.skyRot = snap ? rotT : approach(sc.skyRot, rotT, 2.6, dt);
     sc.init = true;
@@ -958,6 +962,7 @@
       const land = Math.round(30 * wkH + 5 + sc.hz);
       if (land !== sc.land) { sc.land = land; document.documentElement.style.setProperty('--sc-land', land + 'px'); }
     }
+    U *= 1 + .7 * hint.k;
     baseY = sc.gy;
     const reach = Math.max(baseX, CW - baseX);
     R = (drop * drop + reach * reach) / (2 * drop);
@@ -1143,10 +1148,20 @@
     const dx = wide ? Math.max(sc.pageW * .2, sc.col * 4) : CW * .6, cx = baseX, cy = baseY + R, a = Math.asin(clamp(dx / R, -1, 1));
     for (const [id, k] of [[prevTab, 1 - placeT], [curTab, placeT]]) {
       if (!PLACE_DRAW[id] || k <= .01 || (id === prevTab && prevTab === curTab)) continue;
-      const pop = id === curTab ? lerp(.35, 1, easeOutBack(k)) : lerp(.35, 1, k);
+      const lit = id === curTab ? hint.k : 0;
+      const pop = id !== curTab ? lerp(.35, 1, k) : hint.on ? easeOutBack(hint.t) : lerp(.35, 1, easeOutBack(k));
+      if (pop <= .01) continue;
       ctx.save();
       ctx.globalAlpha = clamp(k * 1.6) * (wide ? 1 : clamp(1.4 - sc.hero * 2));
-      ctx.translate(cx, cy); ctx.rotate(a); ctx.translate(0, -R + .5); ctx.scale(U * pop, U * pop);
+      ctx.translate(cx, cy); ctx.rotate(a);
+      // ciepłe światło za miejscem, o którym mówi samouczek
+      if (lit > .01) {
+        const r = 46 * U, g = ctx.createRadialGradient(0, -R - 16 * U, 0, 0, -R - 16 * U, r);
+        g.addColorStop(0, rgba(pal.core, .5 * lit)); g.addColorStop(1, rgba(pal.core, 0));
+        ctx.save(); ctx.beginPath(); ctx.rect(-r, -R - 16 * U - r, 2 * r, r + 16 * U); ctx.clip();
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, -R - 16 * U, r, 0, TAU); ctx.fill(); ctx.restore();
+      }
+      ctx.translate(0, -R + .5); ctx.scale(U * pop, U * pop);
       PLACE_DRAW[id]();
       ctx.restore();
       if (id === curTab) placePos.push({ id, x: cx + Math.sin(a) * (R + 18 * U), y: cy - Math.cos(a) * (R + 18 * U) });
@@ -1898,6 +1913,13 @@
     water,
     select,
     isWatered: () => wateredAt != null,
+    // Samouczek: hint(true) wyrasta miejsce bieżącej zakładki,
+    // placeTop() mówi, gdzie na ekranie jest czubek wyrośniętego miejsca (tam celuje dymek)
+    hint(on) { hint.on = on; if (on) hint.t = 0; },
+    placeTop() {
+      const wkH = Math.min(clamp(CW / 375, 1, 2), 1.2), x = baseX + (wide ? Math.max(sc.pageW * .2, sc.col * 4) : CW * .6);
+      return { x, y: arcY(x) - 42 * (wide ? 2 : .86 * wkH) * 1.7 };
+    },
     // Tylko do testów (np. gdy karta przeglądarki jest w tle i nie dostaje klatek): przewija czas sceny
     debugAdvance(sec) {
       for (let t = 0; t < sec; t += 1 / 60) { clock += 1 / 60; update(1 / 60); }
